@@ -7,7 +7,7 @@
         "changelog": "No cantv branding on other servers; the admin page states who sees profiles; README privacy section; licence files in the zip; fixes GET download/options (500 since 0.5.44).",
         "targetAbi": "12.4.0.0",
         "sourceUrl": "https://github.com/golfista/jellyfin-sampler/releases/download/v0.5.56.0/sampler_0.5.56.0.zip",
-        "checksum": "ffb50365cbdb43973ac635b5bfeae42e",
+        "checksum": "3f3968fb76e24bc0e05cacc9ebf06fae",
         "timestamp": "2026-12-04T23:22:04Z"
       },
       {
@@ -15,7 +15,7 @@
         "changelog": "First public release. Safe defaults for any server: every outside service (TMDB, OMDb, Seerr) is off until set up; hand-added clip copies and custom ffmpeg options are off.",
         "targetAbi": "12.4.0.0",
         "sourceUrl": "https://github.com/golfista/jellyfin-sampler/releases/download/v0.5.55.0/sampler_0.5.55.0.zip",
-        "checksum": "a3663a3c59a6902cb76128a5271f65cb",
+        "checksum": "58f190484137ba5aff95521d0fdf9bb0",
         "timestamp": "2026-12-04T23:12:16Z"
       }
     ],

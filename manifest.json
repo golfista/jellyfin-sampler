@@ -15,7 +15,7 @@
         "changelog": "First public release. Safe defaults for any server: every outside service (TMDB, OMDb, Seerr) is off until set up; hand-added clip copies and custom ffmpeg options are off.",
         "targetAbi": "12.4.0.0",
         "sourceUrl": "https://github.com/golfista/jellyfin-sampler/releases/download/v0.5.55.0/sampler_0.5.55.0.zip",
-        "checksum": "4fb4ab71b2a6c190cec28660d1d528b8",
+        "checksum": "a3663a3c59a6902cb76128a5271f65cb",
         "timestamp": "2026-12-04T23:12:16Z"
       }
     ],

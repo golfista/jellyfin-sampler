@@ -59,7 +59,7 @@ input{box-sizing:border-box;width:100%;margin:.4rem 0;padding:.55rem;border-radi
 </div>
 <div id=bad class=hide>
 <h1 data-en="This link is incomplete" data-es="Este enlace está incompleto"></h1>
-<p data-en="For safety the code is removed from the address bar once the page opens. Open the link again from where you got it, or make a new one on the cantv watch website (your profile → Sign in another device)." data-es="Por seguridad, el código se quita de la barra de direcciones al abrir la página. Abre el enlace otra vez desde donde lo recibiste, o crea uno nuevo en el sitio de cantv watch (tu perfil → Iniciar sesión en otro dispositivo)."></p>
+<p data-en="For safety the code is removed from the address bar once the page opens. Open the link again from where you got it, or make a new one on this server's website (your profile → Sign in another device)." data-es="Por seguridad, el código se quita de la barra de direcciones al abrir la página. Abre el enlace otra vez desde donde lo recibiste, o crea uno nuevo en el sitio web de este servidor (tu perfil → Iniciar sesión en otro dispositivo)."></p>
 </div>
 </main>
 <script>

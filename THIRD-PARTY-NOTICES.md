@@ -4,7 +4,7 @@ The Sampler DLL embeds these files and serves them to the web client. They keep 
 
 ## hls.js 1.7.4
 
-`src/Jellyfin.Plugin.CantvComments/Web/hls.min.js`, unmodified from the npm release (https://github.com/video-dev/hls.js). Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0). Its notice:
+`src/Jellyfin.Plugin.CantvComments/Web/hls.min.js`, unmodified from the npm release (https://github.com/video-dev/hls.js). Apache License 2.0, full text in [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt). Its notice:
 
 ```
 Copyright (c) 2017 Dailymotion (http://www.dailymotion.com)

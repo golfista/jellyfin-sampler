@@ -56,6 +56,31 @@ Every outside service is **off until you set it up** in Dashboard → Plugins �
 
 The web client loads flag images from jsDelivr for the hover card's language flags. Preview clips come only from files on your own server (see [Previews](docs/previews.md)); without a trailer store or clip copies the cards and banner simply show stills.
 
+## Privacy
+
+Written for the server's admin: on your server you are the operator, and what Sampler keeps about your users is yours to explain to them.
+
+**Stored** in SQLite in Jellyfin's data folder (`cantv-comments/comments.db`), with a weekly copy (the last 4 are kept):
+- comments with their edit history, reactions, votes, pins and reports;
+- ratings (four tiers), the "Not interested" list and comment blocks;
+- each person's Sampler settings (NSFW mode, profile privacy and hidden sections);
+- the "seen" lists: movies finished and how far each show was watched, used only for that person's own Home banner;
+- admin promotions and user groups, and an admin log (moderation and admin taste edits) pruned after a year;
+- cached IMDb / Rotten Tomatoes / Metacritic scores per title.
+
+**Kept in memory only, never written:** computed taste profiles (at most 30 minutes), Home and tab visits, sign-in link and "Open in app" tickets (minutes), clip resume positions. Download conversions are files in Jellyfin's cache folder, deleted 6 hours after the last request and at every start.
+
+**Who sees what, by default:**
+- **Profile sheets are visible to every signed-in user**: what the person is watching now, their SyncPlay group, watch history, stats, ratings, taste, comments and favorites. Each person can make their profile private or hide single sections in Settings → Sampler. The admin page says this too.
+- Comments are visible to every signed-in user; episode and timestamp comments stay blurred until the reader has watched that far.
+- On title pages, ratings show only combined (the title's "% liked"); a person's own ratings show on their profile sheet unless they hide that section.
+- Administrators always see full profiles, and can view and edit anyone's ratings, "Not interested" list and favorites on the admin page. The person isn't shown those edits; they are written to the admin log.
+- "Popular here" signals (the "New Episodes" tag for people who don't watch a show) need at least 3 different viewers and never say who.
+
+**Outside services** are all off until you set them up: TMDB (TMDB ids only), OMDb (IMDb ids only) and your own Seerr (read-only, on your network). Viewers' browsers load flag images from jsDelivr and, in comments, images from the allowed hosts (GIPHY by default), so those hosts see viewers' IP addresses.
+
+**Deleting a person's data:** delete their Jellyfin account. Sampler then removes their ratings, "Not interested" list, blocks, settings, seen lists, group memberships, reveal marks and the admin log entries about them. Their comments stay, shown as from a deleted user. Weekly copies age out within 4 weeks.
+
 ## Build from source
 
 Needs the .NET 10 SDK.

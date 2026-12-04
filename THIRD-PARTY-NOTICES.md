@@ -1,6 +1,6 @@
 # Third-party notices
 
-The Sampler DLL embeds these files and serves them to the web client. They keep their own licences.
+The Sampler DLL embeds these files and serves them to the web client. Sampler itself is GPL-3.0; these files keep their own licences, both of which are compatible with it.
 
 ## hls.js 1.7.4
 

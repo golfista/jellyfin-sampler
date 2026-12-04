@@ -1,0 +1,20 @@
+[
+  {
+    "guid": "dcaa8ebf-ca83-4054-8d81-fda9a3e90a04",
+    "versions": [
+      {
+        "version": "0.5.55.0",
+        "changelog": "First public release. Safe defaults for any server: every outside service (TMDB, OMDb, Seerr) is off until set up; hand-added clip copies and custom ffmpeg options are off.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/golfista/jellyfin-sampler/releases/download/v0.5.55.0/sampler_0.5.55.0.zip",
+        "checksum": "4fb4ab71b2a6c190cec28660d1d528b8",
+        "timestamp": "2026-12-04T23:12:16Z"
+      }
+    ],
+    "name": "Sampler",
+    "description": "Preview clips on hover and on the Home banner, comments and four-tier ratings, a taste profile, a server-built Home for apps, and an admin page for promotions and tags.",
+    "overview": "Previews, comments, ratings and a server-built Home.",
+    "owner": "golfista",
+    "category": "General"
+  }
+]

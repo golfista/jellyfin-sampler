@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Jellyfin.Plugin.CantvComments</RootNamespace>
+    <AssemblyVersion>0.5.55.0</AssemblyVersion>
+    <FileVersion>0.5.55.0</FileVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <!-- Everything below comes from the Jellyfin host process at runtime.
+       ExcludeAssets=runtime keeps a second copy out of the plugin folder,
+       which would otherwise cause type-identity clashes with the host's copies. -->
+  <ItemGroup>
+    <PackageReference Include="Jellyfin.Controller" Version="12.4.0">
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+    <PackageReference Include="Jellyfin.Model" Version="12.4.0">
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+    <!-- Host ships Microsoft.Data.Sqlite.Core 10.0.14 (+ SQLitePCLRaw batteries, initialised by EF Core). -->
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.14">
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+    <!-- Host ships Newtonsoft.Json 13.0.4; File Transformation / Plugin Pages take JObject payloads. -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4">
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Web\widget.js" />
+    <EmbeddedResource Include="Web\widget.css" />
+    <EmbeddedResource Include="Web\settings.html" />
+    <EmbeddedResource Include="Web\qrcode.js" />
+    <EmbeddedResource Include="Web\hls.min.js" />
+    <EmbeddedResource Include="Configuration\configPage.html" />
+  </ItemGroup>
+
+</Project>

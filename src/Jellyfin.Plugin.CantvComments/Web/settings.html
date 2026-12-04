@@ -1,0 +1,169 @@
+<div class="cantv-scope cantv-settings" style="max-width:46em;margin:0 auto;padding-bottom:3em;">
+  <h2 class="sectionTitle" data-t="title">Sampler</h2>
+  <div class="cantv-set-msg cantv-muted" style="display:none"></div>
+
+  <div class="verticalSection">
+    <h3 data-t="nsfwH">NSFW comments</h3>
+    <div class="selectContainer">
+      <select is="emby-select" id="cantvNsfw" class="emby-select-withcolor emby-select" label="NSFW">
+        <option value="blur" data-t="blur">Blur (tap to show)</option>
+        <option value="hide" data-t="hide">Hide completely</option>
+        <option value="show" data-t="showA">Always show</option>
+      </select>
+    </div>
+    <div class="fieldDescription cantv-lock" data-t="locked" style="display:none">Set by the server for this account.</div>
+    <label class="checkboxContainer">
+      <input is="emby-checkbox" type="checkbox" id="cantvEmbed" />
+      <span data-t="embed">Show image links as images</span>
+    </label>
+  </div>
+
+  <div class="verticalSection">
+    <h3 data-t="playerH">In the player</h3>
+    <label class="checkboxContainer">
+      <input is="emby-checkbox" type="checkbox" id="cantvOnBar" />
+      <span data-t="onBar">Show comments on the seek bar</span>
+    </label>
+    <label class="checkboxContainer">
+      <input is="emby-checkbox" type="checkbox" id="cantvBelow" />
+      <span data-t="below">Show comments under the seek bar as playback reaches them</span>
+    </label>
+  </div>
+
+  <div class="verticalSection">
+    <h3 data-t="prevH">Previews</h3>
+    <label class="checkboxContainer">
+      <input is="emby-checkbox" type="checkbox" id="cantvPrevOn" />
+      <span data-t="prevOn">Play preview clips (hover cards, Home banner, details pages)</span>
+    </label>
+    <label class="checkboxContainer">
+      <input is="emby-checkbox" type="checkbox" id="cantvPrevHover" />
+      <span data-t="prevHover">Show a card with a preview when hovering a poster</span>
+    </label>
+    <label class="checkboxContainer">
+      <input is="emby-checkbox" type="checkbox" id="cantvPrevSound" />
+      <span data-t="prevSound">Play previews with sound</span>
+    </label>
+    <label class="checkboxContainer">
+      <input is="emby-checkbox" type="checkbox" id="cantvPrevChain" />
+      <span data-t="prevChain">On details pages, keep playing the title's other previews one after another</span>
+    </label>
+    <div class="fieldDescription" data-t="prevNote">Off by default: later clips can show more of the story. Hover cards and the Home banner always show just one. These settings apply to this browser.</div>
+  </div>
+
+  <div class="verticalSection">
+    <h3 data-t="profileH">Your profile</h3>
+    <label class="checkboxContainer">
+      <input is="emby-checkbox" type="checkbox" id="cantvPrivate" />
+      <span data-t="private">Private profile (others only see your name)</span>
+    </label>
+    <div class="fieldDescription" data-t="hideH">Or hide individual sections:</div>
+    <div id="cantvSections"></div>
+  </div>
+
+  <div class="verticalSection" id="cantvBlocksBox" style="display:none">
+    <h3 data-t="blocksH">Blocked people</h3>
+    <div id="cantvBlocks"></div>
+  </div>
+
+  <button is="emby-button" type="button" class="raised button-submit block emby-button" id="cantvSave"><span data-t="save">Save</span></button>
+</div>
+<script>
+(function () {
+  var ES = (navigator.language || '').toLowerCase().indexOf('es') === 0;
+  var T = ES ? {
+    title: 'Sampler', nsfwH: 'Comentarios NSFW', blur: 'Difuminar (toca para ver)', hide: 'Ocultar por completo', showA: 'Mostrar siempre',
+    locked: 'El servidor lo controla para esta cuenta.', embed: 'Mostrar enlaces de imágenes como imágenes', playerH: 'En el reproductor',
+    below: 'Mostrar comentarios bajo la barra cuando la reproducción llega a ellos', onBar: 'Mostrar comentarios en la barra de progreso', profileH: 'Tu perfil',
+    prevH: 'Avances', prevOn: 'Reproducir avances (tarjetas, banner de Inicio, páginas de detalles)', prevHover: 'Mostrar una tarjeta con avance al pasar el mouse sobre un póster', prevSound: 'Reproducir los avances con sonido', prevChain: 'En las páginas de detalles, seguir con los demás avances del título uno tras otro', prevNote: 'Desactivado por defecto: los siguientes clips pueden mostrar más de la historia. Las tarjetas y el banner de Inicio siempre muestran uno solo. Estos ajustes aplican a este navegador.',
+    private: 'Perfil privado (los demás solo ven tu nombre)', hideH: 'O esconde secciones sueltas:', save: 'Guardar', saved: 'Guardado.', blocksH: 'Personas bloqueadas', unblock: 'Desbloquear',
+    s: { hideHistory: 'Historial', hideNowWatching: 'Lo que estás viendo ahora', hideBingeing: 'Lo que estás maratoneando', hideStats: 'Estadísticas (horas, géneros, maratón)',
+      hideRatings: 'Calificaciones', hideTaste: 'Afinidad de gustos', hideComments: 'Historial y estadísticas de comentarios', hideFavorites: 'Favoritos',
+      hideSyncPlay: 'Unirse a tu SyncPlay', blockInvites: 'No recibir invitaciones para ver juntos' }
+  } : {
+    title: 'Sampler', nsfwH: 'NSFW comments', blur: 'Blur (tap to show)', hide: 'Hide completely', showA: 'Always show',
+    locked: 'Set by the server for this account.', embed: 'Show image links as images', playerH: 'In the player',
+    below: 'Show comments under the seek bar as playback reaches them', onBar: 'Show comments on the seek bar', profileH: 'Your profile',
+    prevH: 'Previews', prevOn: 'Play preview clips (hover cards, Home banner, details pages)', prevHover: 'Show a card with a preview when hovering a poster', prevSound: 'Play previews with sound', prevChain: 'On details pages, keep playing the title\'s other previews one after another', prevNote: 'Off by default: later clips can show more of the story. Hover cards and the Home banner always show just one. These settings apply to this browser.',
+    private: 'Private profile (others only see your name)', hideH: 'Or hide individual sections:', save: 'Save', saved: 'Saved.', blocksH: 'Blocked people', unblock: 'Unblock',
+    s: { hideHistory: 'Watch history', hideNowWatching: 'What you\'re watching now', hideBingeing: 'Currently bingeing', hideStats: 'Stats (hours, genres, binges)',
+      hideRatings: 'Ratings and top rated', hideTaste: 'Taste match', hideComments: 'Comment history and stats', hideFavorites: 'Favorites',
+      hideSyncPlay: 'Joining your SyncPlay', blockInvites: 'Don\'t accept watch-together invites' }
+  };
+  var root = document.querySelector('.userPreferencesPage:not(.hide) .cantv-settings') || document.querySelector('.cantv-settings');
+  if (!root) return;
+  root.querySelectorAll('[data-t]').forEach(function (n) { if (T[n.getAttribute('data-t')]) n.textContent = T[n.getAttribute('data-t')]; });
+  var sec = root.querySelector('#cantvSections');
+  Object.keys(T.s).forEach(function (k) {
+    var lab = document.createElement('label'); lab.className = 'checkboxContainer';
+    var cb = document.createElement('input'); cb.type = 'checkbox'; cb.setAttribute('is', 'emby-checkbox'); cb.setAttribute('data-k', k);
+    var sp = document.createElement('span'); sp.textContent = (k === 'blockInvites' ? '' : (ES ? 'Ocultar: ' : 'Hide: ')) + T.s[k];
+    lab.appendChild(cb); lab.appendChild(sp); sec.appendChild(lab);
+  });
+  function api(method, path, body) {
+    var opts = { method: method, headers: { Authorization: 'MediaBrowser Client="cantv-comments", Device="Web", DeviceId="' + ApiClient.deviceId() + '", Version="1", Token="' + ApiClient.accessToken() + '"' } };
+    if (body) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+    return fetch(ApiClient.getUrl(path), opts).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.message || r.status); return d; }); });
+  }
+  var me = null;
+  function fill(m) {
+    me = m; var p = m.prefs;
+    root.querySelector('#cantvNsfw').value = p.nsfwMode;
+    root.querySelector('#cantvEmbed').checked = p.embedImages;
+    root.querySelector('#cantvBelow').checked = p.belowSeekbar;
+    root.querySelector('#cantvOnBar').checked = !p.hideSeekbar;
+    root.querySelector('#cantvPrivate').checked = p.profilePrivate;
+    sec.querySelectorAll('input[data-k]').forEach(function (cb) { cb.checked = !!p[cb.getAttribute('data-k')]; });
+    var locked = m.lockedPrefs || [];
+    root.querySelector('#cantvNsfw').disabled = locked.indexOf('nsfwMode') >= 0;
+    root.querySelector('#cantvEmbed').disabled = locked.indexOf('embedImages') >= 0;
+    root.querySelector('.cantv-lock').style.display = locked.length ? '' : 'none';
+    sec.style.opacity = p.profilePrivate ? '.5' : '';
+    // Preview switches live in this browser (same keys the widget and Discover read).
+    root.querySelector('#cantvPrevOn').checked = localStorage.getItem('cantv.previews') !== 'off';
+    root.querySelector('#cantvPrevHover').checked = localStorage.getItem('cantv.hoverCards') !== 'off';
+    root.querySelector('#cantvPrevSound').checked = localStorage.getItem('cantv.previewSound') !== 'off';
+    root.querySelector('#cantvPrevChain').checked = localStorage.getItem('cantv.previewsChain') === 'on';
+  }
+  root.querySelector('#cantvPrivate').addEventListener('change', function (e) { sec.style.opacity = e.target.checked ? '.5' : ''; });
+  api('GET', 'cantv/comments/me').then(function (m) { fill(m); if ((m.features || []).indexOf('blocks') >= 0) loadBlocks(); }).catch(function (e) { msg(e.message); });
+  // Blocked people (0.5.31): shown only when there are any.
+  function loadBlocks() {
+    var box = root.querySelector('#cantvBlocksBox'), list = root.querySelector('#cantvBlocks');
+    api('GET', 'cantv/comments/me/blocks').then(function (rows) {
+      list.textContent = '';
+      box.style.display = rows.length ? '' : 'none';
+      rows.forEach(function (b) {
+        var row = document.createElement('div');
+        row.style.cssText = 'display:flex;align-items:center;gap:1em;padding:.4em 0';
+        var name = document.createElement('span'); name.style.flex = '1'; name.textContent = b.username;
+        var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'raised emby-button'; btn.setAttribute('is', 'emby-button'); btn.textContent = T.unblock;
+        btn.addEventListener('click', function () {
+          btn.disabled = true;
+          fetch(ApiClient.getUrl('cantv/comments/me/blocks/' + b.userId), { method: 'DELETE', headers: { Authorization: 'MediaBrowser Client="cantv-comments", Device="Web", DeviceId="' + ApiClient.deviceId() + '", Version="1", Token="' + ApiClient.accessToken() + '"' } })
+            .then(loadBlocks, function () { btn.disabled = false; });
+        });
+        row.appendChild(name); row.appendChild(btn); list.appendChild(row);
+      });
+    }).catch(function () { /* older server */ });
+  }
+  function msg(t) { var n = root.querySelector('.cantv-set-msg'); n.textContent = t; n.style.display = ''; }
+  root.querySelector('#cantvSave').addEventListener('click', function () {
+    if (!me) return;
+    var p = Object.assign({}, me.prefs, {
+      nsfwMode: root.querySelector('#cantvNsfw').value,
+      embedImages: root.querySelector('#cantvEmbed').checked,
+      belowSeekbar: root.querySelector('#cantvBelow').checked,
+      hideSeekbar: !root.querySelector('#cantvOnBar').checked,
+      profilePrivate: root.querySelector('#cantvPrivate').checked
+    });
+    sec.querySelectorAll('input[data-k]').forEach(function (cb) { p[cb.getAttribute('data-k')] = cb.checked; });
+    localStorage.setItem('cantv.previews', root.querySelector('#cantvPrevOn').checked ? 'on' : 'off');
+    localStorage.setItem('cantv.hoverCards', root.querySelector('#cantvPrevHover').checked ? 'on' : 'off');
+    localStorage.setItem('cantv.previewSound', root.querySelector('#cantvPrevSound').checked ? 'on' : 'off');
+    localStorage.setItem('cantv.previewsChain', root.querySelector('#cantvPrevChain').checked ? 'on' : 'off');
+    api('PUT', 'cantv/comments/me/prefs', p).then(function (m) { fill(m); msg(T.saved); if (window.Dashboard && Dashboard.alert) { /* no modal */ } })
+      .catch(function (e) { msg(e.message); });
+  });
+})();
+</script>

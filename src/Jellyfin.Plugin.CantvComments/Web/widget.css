@@ -1,0 +1,750 @@
+/* cantv Comments — uses Abyss's CSS variables (with fallbacks), never its class names. */
+.cantv-scope, .cantv-panel, .cantv-modal-ov, .cantv-toast, .cantv-sb, .cantv-sb-bubble, .cantv-fram-tip, .cantv-lightbox {
+  --cc-accent: rgb(var(--abyss-accent, 245, 245, 247));
+  --cc-accent-soft: rgba(var(--abyss-accent, 245, 245, 247), .12);
+  --cc-accent-line: rgba(var(--abyss-accent, 245, 245, 247), .16);
+  --cc-glass: rgba(var(--abyss-glass-tint, 42, 42, 42), .72);
+  --cc-glass-strong: rgba(var(--abyss-glass-tint, 42, 42, 42), .92);
+  --cc-blur: var(--abyss-glass-blur, 15px);
+  --cc-radius: var(--abyss-radius, 12px);
+  --cc-ease: var(--abyss-ease, cubic-bezier(0.16, 1, 0.3, 1));
+  --cc-danger: var(--jf-palette-error-main, #f92672);
+  --cc-muted: rgba(255, 255, 255, .55);
+  --cc-panel-w: 380px;
+  font-family: "Google Sans", inherit, sans-serif;
+  color: #fff;
+}
+.cantv-glass {
+  background: var(--cc-glass);
+  -webkit-backdrop-filter: blur(var(--cc-blur));
+  backdrop-filter: blur(var(--cc-blur));
+  border: 1px solid var(--cc-accent-line);
+  border-radius: var(--cc-radius);
+}
+.cantv-ic { font-size: 1.05em; vertical-align: -.18em; }
+.cantv-grow { flex: 1 1 auto; }
+.cantv-muted { color: var(--cc-muted); font-size: .9em; }
+.cantv-small { font-size: .85em; }
+
+/* ---------- section on details pages ---------- */
+.cantv-section { margin-top: 1.5em; max-width: 64em; padding-right: 3.3%; }
+.cantv-sec-head { display: flex; align-items: center; gap: .8em; flex-wrap: wrap; }
+.cantv-title { margin: 0; }
+.cantv-count { color: var(--cc-muted); font-weight: 400; }
+.cantv-tools { display: flex; gap: .5em; margin: .6em 0; flex-wrap: wrap; }
+.cantv-select {
+  background: var(--cc-glass); color: #fff; border: 1px solid var(--cc-accent-line); border-radius: 50px;
+  padding: .35em 1em; font: inherit; font-size: .9em; max-width: 22em;
+}
+.cantv-select option { background: #1b1b1b; color: #fff; }
+
+/* ---------- composer ---------- */
+.cantv-composer {
+  background: var(--cc-glass); -webkit-backdrop-filter: blur(var(--cc-blur)); backdrop-filter: blur(var(--cc-blur));
+  border: 1px solid var(--cc-accent-line); border-radius: var(--cc-radius); padding: .7em; margin: .4em 0 1em;
+}
+.cantv-composer.compact { padding: .5em; margin: .5em 0; }
+.cantv-ta {
+  width: 100%; box-sizing: border-box; resize: vertical; min-height: 2.6em;
+  background: rgba(0, 0, 0, .35); color: #fff; border: 1px solid var(--cc-accent-line); border-radius: calc(var(--cc-radius) - 4px);
+  padding: .55em .7em; font: inherit; font-size: .95em; line-height: 1.4;
+}
+.cantv-ta:focus { outline: none; border-color: var(--cc-accent); }
+.cantv-comp-row { display: flex; align-items: center; gap: .5em; margin-top: .5em; flex-wrap: wrap; }
+.cantv-check { display: inline-flex; align-items: center; gap: .3em; font-size: .9em; cursor: pointer; user-select: none; }
+/* Same look as Jellyfin's emby-checkbox: outlined rounded square, filled light with a dark check when on. */
+.cantv-check input[type="checkbox"] {
+  -webkit-appearance: none; appearance: none; margin: 0 .15em 0 0; flex: 0 0 auto;
+  width: 1.15em; height: 1.15em; border: 2px solid rgba(255, 255, 255, .75); border-radius: 3px;
+  display: inline-grid; place-content: center; cursor: pointer; background: transparent;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.cantv-check input[type="checkbox"]::after {
+  content: "check"; font-family: "Material Icons Round", "Material Icons"; font-size: 1em; line-height: 1;
+  font-weight: 700; color: #121212; transform: scale(0); transition: transform .15s var(--cc-ease);
+  -webkit-font-feature-settings: "liga"; font-feature-settings: "liga";
+}
+.cantv-check input[type="checkbox"]:checked { background: var(--cc-accent); border-color: var(--cc-accent); }
+.cantv-check input[type="checkbox"]:checked::after { transform: scale(1); }
+.cantv-check input[type="checkbox"]:focus-visible { outline: 2px solid var(--cc-accent); outline-offset: 2px; }
+.cantv-check input[type="checkbox"]:disabled { opacity: .45; cursor: default; }
+.cantv-ts-wrap { display: none; align-items: center; gap: .2em; background: var(--cc-accent-soft); border-radius: 50px; padding: .1em .3em .1em .6em; }
+.cantv-ts-wrap.on { display: inline-flex; }
+.cantv-ts-wrap.on + * { }
+.cantv-ts-in { width: 5.5em; background: transparent; border: none; color: #fff; font: inherit; font-size: .9em; padding: .25em 0; }
+.cantv-ts-in:focus { outline: none; }
+.cantv-ts-wrap.on ~ .cantv-btn-ts { display: none; }
+.cantv-btn {
+  background: var(--cc-accent); color: #121212; border: none; border-radius: 50px; padding: .45em 1.2em;
+  font: inherit; font-size: .9em; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: .3em;
+  transition: transform .2s var(--cc-ease), opacity .2s;
+}
+.cantv-btn:hover { transform: scale(1.03); }
+.cantv-btn:disabled { opacity: .5; cursor: default; transform: none; }
+.cantv-btn-ghost { background: var(--cc-accent-soft); color: #fff; font-weight: 500; }
+.cantv-iconbtn { background: none; border: none; color: #fff; cursor: pointer; padding: .2em; border-radius: 50%; display: inline-flex; }
+.cantv-iconbtn:hover { background: var(--cc-accent-soft); }
+.cantv-more { margin: .8em 0 0; }
+
+/* ---------- comment ---------- */
+.cantv-list { display: flex; flex-direction: column; gap: .2em; }
+.cantv-empty { color: var(--cc-muted); padding: 1em 0; }
+.cantv-c { padding: .65em .2em .4em; border-top: 1px solid rgba(255, 255, 255, .06); }
+.cantv-list > .cantv-c:first-child, .cantv-panel-list > .cantv-c:first-child { border-top: none; }
+.cantv-c-head { display: flex; align-items: center; gap: .5em; flex-wrap: wrap; min-width: 0; }
+.cantv-c-name { font-weight: 600; font-size: .95em; }
+.cantv-c-when { color: var(--cc-muted); font-size: .8em; }
+.cantv-c-edited { background: none; border: none; color: var(--cc-muted); font: inherit; font-size: .8em; cursor: pointer; text-decoration: underline dotted; padding: 0; }
+.cantv-tag { font-size: .7em; letter-spacing: .03em; padding: .1em .55em; border-radius: 50px; background: var(--cc-accent-soft); text-transform: uppercase; }
+.cantv-tag-nsfw { background: rgba(249, 38, 114, .22); color: #ffd0e0; }
+.cantv-c-meta { margin: .35em 0 0 2.6em; }
+.cantv-reply .cantv-c-meta, .cantv-panel .cantv-c-meta { margin-left: 2.1em; }
+.cantv-c-body { margin: .3em 0 0 2.6em; white-space: pre-wrap; word-break: break-word; line-height: 1.45; font-size: .95em; }
+.cantv-reply .cantv-c-body, .cantv-panel .cantv-c-body { margin-left: 2.1em; }
+.cantv-c-deleted { color: var(--cc-muted); font-style: italic; padding: .2em 0; }
+.cantv-replies { margin-left: 2.6em; border-left: 2px solid rgba(255, 255, 255, .07); padding-left: .7em; }
+.cantv-replies:empty { display: none; }
+.cantv-reply { border-top: none; padding-top: .4em; }
+.cantv-link { color: var(--cc-accent); text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
+.cantv-embeds { display: flex; gap: .4em; flex-wrap: wrap; margin-top: .4em; white-space: normal; }
+.cantv-embed { max-width: 240px; max-height: 240px; border-radius: calc(var(--cc-radius) - 4px); cursor: zoom-in; object-fit: cover; background: rgba(255, 255, 255, .05); }
+.cantv-chip {
+  display: inline-flex; align-items: center; gap: .3em; background: var(--cc-accent-soft); color: #fff; border: 1px solid transparent;
+  border-radius: 50px; padding: .15em .65em; font: inherit; font-size: .82em; cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.cantv-chip:hover:not(:disabled) { border-color: var(--cc-accent); background: rgba(var(--abyss-accent, 245, 245, 247), .2); }
+.cantv-chip:disabled { cursor: default; opacity: .8; }
+
+/* Blurred cover: soft "text lines" under a frosted label. The real text isn't on the page until revealed. */
+.cantv-blur {
+  position: relative; display: block; width: 100%; min-height: 3.6em; text-align: left; cursor: pointer;
+  background: none; border: none; padding: .35em 0; font: inherit; color: #fff; white-space: normal; overflow: hidden;
+  border-radius: calc(var(--cc-radius) - 4px);
+}
+.cantv-blur-fake { display: flex; flex-direction: column; gap: .55em; padding: .35em 0; filter: blur(5px); opacity: .55; }
+.cantv-blur-fake span { display: block; height: .7em; border-radius: 50px; background: rgba(255, 255, 255, .55); }
+.cantv-blur-label {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; gap: .45em; max-width: calc(100% - 1em);
+  padding: .35em .9em; border-radius: 50px; font-size: .85em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: rgba(var(--abyss-glass-tint, 42, 42, 42), .78); border: 1px solid var(--cc-accent-line);
+  -webkit-backdrop-filter: blur(var(--cc-blur)); backdrop-filter: blur(var(--cc-blur));
+  transition: transform .2s var(--cc-ease), background .2s;
+}
+.cantv-blur:hover .cantv-blur-label { transform: translate(-50%, -50%) scale(1.04); background: rgba(var(--abyss-glass-tint, 42, 42, 42), .92); }
+.cantv-blur-label > span:not(.cantv-ic):first-of-type { overflow: hidden; text-overflow: ellipsis; color: rgba(255, 255, 255, .8); }
+.cantv-blur-show { color: var(--cc-accent); font-weight: 600; }
+
+.cantv-c-actions { display: flex; align-items: center; gap: .25em; flex-wrap: wrap; margin: .35em 0 0 2.3em; position: relative; }
+.cantv-reply .cantv-c-actions, .cantv-panel .cantv-c-actions { margin-left: 1.8em; }
+.cantv-act { background: none; border: none; color: var(--cc-muted); font: inherit; font-size: .8em; cursor: pointer; padding: .2em .45em; border-radius: 50px; }
+.cantv-act:hover { color: #fff; background: var(--cc-accent-soft); }
+.cantv-danger { color: var(--cc-danger) !important; }
+.cantv-confirm { font-size: .8em; color: #fff; }
+.cantv-react { background: var(--cc-accent-soft); border: 1px solid transparent; color: #fff; border-radius: 50px; padding: .05em .5em; font-size: .85em; cursor: pointer; }
+.cantv-react.mine { border-color: var(--cc-accent); }
+.cantv-react-add { color: var(--cc-muted); background: none; }
+.cantv-react-pick { position: absolute; z-index: 20; display: inline-flex; gap: .1em; padding: .25em .4em; margin-left: .3em; }
+.cantv-react-pick button { background: none; border: none; font-size: 1.25em; cursor: pointer; border-radius: 8px; padding: .1em .2em; transition: transform .15s var(--cc-ease); }
+.cantv-react-pick button:hover { transform: scale(1.25); }
+
+.cantv-av { position: relative; display: inline-flex; flex: 0 0 auto; border-radius: 50%; overflow: hidden; background: rgba(255, 255, 255, .14); align-items: center; justify-content: center; }
+.cantv-av img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.cantv-av-init { font-size: .75em; font-weight: 700; color: #fff; }
+.cantv-stars { display: inline-flex; letter-spacing: -1px; }
+.cantv-star { color: rgba(255, 255, 255, .22); font-size: 12px; }
+.cantv-star.on { color: #f5c518; }
+
+/* rating widget in the section header */
+.cantv-rate { display: inline-flex; align-items: center; gap: .1em; }
+.cantv-rate-l { color: var(--cc-muted); font-size: .85em; margin-right: .4em; }
+.cantv-star-btn { background: none; border: none; cursor: pointer; font-size: 1.35em; color: rgba(255, 255, 255, .25); padding: 0 .04em; transition: transform .15s var(--cc-ease), color .15s; }
+.cantv-star-btn.on { color: #f5c518; }
+.cantv-star-btn.hover { color: #ffe17a; transform: scale(1.12); }
+
+/* ---------- modal / lightbox / toast / tips ---------- */
+.cantv-modal-ov { position: fixed; inset: 0; z-index: 100000; background: rgba(0, 0, 0, .55); display: flex; align-items: center; justify-content: center; padding: 1em; }
+.cantv-modal { width: min(40em, 100%); max-height: 80vh; overflow: auto; padding: 1em 1.2em; background: var(--cc-glass-strong); }
+.cantv-modal-head { display: flex; align-items: center; justify-content: space-between; }
+.cantv-modal-head h3 { margin: 0; }
+.cantv-hist-v { padding: .7em 0; border-top: 1px solid rgba(255, 255, 255, .08); }
+.cantv-hist-h { color: var(--cc-muted); font-size: .82em; display: flex; gap: .4em; align-items: center; flex-wrap: wrap; }
+.cantv-hist-b { white-space: pre-wrap; word-break: break-word; margin-top: .3em; }
+.cantv-report { display: flex; flex-direction: column; gap: .6em; margin-top: .8em; }
+.cantv-lightbox { position: fixed; inset: 0; z-index: 100001; background: rgba(0, 0, 0, .85); display: flex; align-items: center; justify-content: center; cursor: zoom-out; }
+.cantv-lightbox img { max-width: 92vw; max-height: 92vh; border-radius: var(--cc-radius); }
+.cantv-toast {
+  position: fixed; left: 50%; bottom: 2.5em; transform: translateX(-50%); z-index: 100002;
+  background: rgba(30, 30, 30, .95); padding: .6em 1.2em; border-radius: 50px; font-size: .9em; transition: opacity .5s;
+}
+.cantv-toast-out { opacity: 0; }
+.cantv-fram-tip { position: fixed; z-index: 100003; padding: 6px; pointer-events: none; }
+.cantv-frame { border-radius: 8px; background-repeat: no-repeat; }
+.cantv-frame-sm { transform-origin: top left; margin-bottom: .4em; }
+.cantv-fram-time { text-align: center; font-size: .8em; margin-top: 4px; }
+
+/* ---------- player: seek-bar avatars (hover only) ---------- */
+.sliderContainer { position: relative; }
+/* Avatars sit ON the track line (like chapter markers), only while the seek bar is hovered. */
+.cantv-sb { position: absolute; left: 0; right: 0; top: 50%; height: 0; pointer-events: none; opacity: 0; transition: opacity .2s var(--cc-ease); z-index: 3; }
+.sliderContainer:hover .cantv-sb, .cantv-sb:hover { opacity: 1; }
+.sliderContainer:hover .cantv-sb .cantv-sb-dot { pointer-events: auto; }
+.cantv-sb-dot { position: absolute; top: 0; transform: translate(-50%, -50%); cursor: pointer; display: flex; align-items: center; pointer-events: none; transition: transform .15s var(--cc-ease); }
+.cantv-sb-dot:hover { transform: translate(-50%, -50%) scale(1.2); z-index: 2; }
+.cantv-sb-dot .cantv-av { box-shadow: 0 0 0 2px rgba(var(--abyss-glass-tint, 42, 42, 42), .95), 0 2px 8px rgba(0, 0, 0, .4); }
+.cantv-sb-faded { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .45); box-shadow: 0 0 0 2px rgba(var(--abyss-glass-tint, 42, 42, 42), .95); }
+.cantv-sb-more {
+  position: absolute; left: 100%; top: -6px; margin-left: -6px; font-size: 9px; font-weight: 700; line-height: 13px;
+  padding: 0 3px; border-radius: 50px; background: rgb(var(--abyss-accent, 245, 245, 247)); color: #121212;
+}
+body.cantv-sb-hovering .sliderBubble { display: none !important; }
+.cantv-sb-bubble { position: fixed; z-index: 100003; padding: .6em; width: 300px; box-sizing: border-box; background: var(--cc-glass-strong); pointer-events: none; }
+.cantv-sb-bubble .cantv-frame-sm { width: 100% !important; max-width: 100%; }
+.cantv-sb-item + .cantv-sb-item { margin-top: .5em; padding-top: .5em; border-top: 1px solid rgba(255, 255, 255, .08); }
+.cantv-sb-text { margin: .25em 0 0 1.9em; font-size: .88em; white-space: pre-wrap; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---------- player: below-the-seek-bar mode (inside the OSD, so it hides with it) ---------- */
+.cantv-below { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: .2em; padding: 0 1em; overflow: hidden; }
+.cantv-below-item { display: flex; align-items: center; gap: .45em; animation: cantv-pop .45s var(--cc-ease); min-width: 0; font-size: .9em; }
+.cantv-below-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(255, 255, 255, .9); }
+@keyframes cantv-pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.cantv-osd-btn { position: relative; }
+.cantv-osd-badge { position: absolute; top: 2px; right: 0; font-size: 10px; font-weight: 700; background: rgb(var(--abyss-accent, 245, 245, 247)); color: #121212; border-radius: 50px; padding: 0 4px; line-height: 14px; }
+.cantv-osd-badge:empty { display: none; }
+
+/* ---------- player: side panel, the video shrinks to make room ---------- */
+/* Same recipe as Abyss's player control bar (.osdControls): floating card, 24px from the edges, 24px radius,
+   rgba(glass-tint, .69) + blur, soft shadow. The video and the control bar stop 24px before it. */
+.cantv-panel {
+  --cc-panel-w: 360px;
+  position: fixed; top: 24px; right: 24px; bottom: 24px; width: var(--cc-panel-w); z-index: 1100; box-sizing: border-box;
+  display: flex; flex-direction: column; padding: 12px; border: none; border-radius: 24px;
+  background: rgba(var(--abyss-glass-tint, 42, 42, 42), .69);
+  -webkit-backdrop-filter: blur(var(--abyss-glass-blur, 15px)); backdrop-filter: blur(var(--abyss-glass-blur, 15px));
+  box-shadow: 0 4px 30px rgba(0, 0, 0, .1);
+  animation: cantv-slide .4s var(--cc-ease);
+}
+@keyframes cantv-slide { from { transform: translateX(32px); opacity: 0; } to { transform: none; opacity: 1; } }
+.cantv-panel-head { display: flex; align-items: center; gap: .4em; padding: 2px 2px 4px 8px; }
+.cantv-panel-opts { padding: 0 8px 10px; font-size: .85em; color: rgba(255, 255, 255, .75); }
+.cantv-panel .cantv-ts-btn { padding: .4em; border-radius: 50%; }
+/* What shows behind the panel once the video moves aside: plain black, like the letterbox. */
+html body.cantv-panel-open { background: #000 !important; }
+html body.cantv-panel-open::before {
+  content: ""; position: fixed; top: 0; right: 0; bottom: 0; width: 384px; background: #000; z-index: 1;
+}
+.cantv-panel-head h3 { margin: 0; font-size: 1.15em; font-weight: 500; }
+.cantv-panel .cantv-iconbtn { border-radius: 12px; padding: 7px; transition: background .2s; }
+.cantv-panel .cantv-iconbtn:hover { background: rgba(255, 255, 255, .1); }
+.cantv-panel-list { flex: 1 1 auto; overflow-y: auto; padding: 0 6px; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .2) transparent; }
+.cantv-panel .cantv-c { border-top-color: rgba(255, 255, 255, .06); }
+/* No glass-on-glass inside the panel: the composer is a subtle inset, like Abyss's inputs. */
+.cantv-panel .cantv-composer { margin: 10px 0 0; padding: 10px; border: none; border-radius: 16px; background: rgba(255, 255, 255, .05); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.cantv-panel .cantv-ta { background: rgba(0, 0, 0, .25); border-color: transparent; border-radius: 12px; }
+.cantv-panel .cantv-ta:focus { border-color: rgba(255, 255, 255, .35); }
+.cantv-panel .cantv-comp-row { gap: .35em; }
+.cantv-panel .cantv-comp-row .cantv-btn-ghost { padding: .4em .8em; }
+body.cantv-panel-open .videoPlayerContainer,
+body.cantv-panel-open .upNextContainer {
+  right: 384px !important; width: auto !important; transition: right .4s var(--abyss-ease, cubic-bezier(0.16, 1, 0.3, 1));
+}
+/* The control bar keeps Abyss's own 24px margin, so its right edge lands 24px before the panel. */
+body.cantv-panel-open #videoOsdPage .videoOsdBottom { right: 384px !important; width: auto !important; }
+/* Keep the top bar full width so its dark-to-clear gradient isn't cut at the panel edge; just pad its
+   right side so the SyncPlay / cast icons stay clear of the panel (which sits above it). */
+body.cantv-panel-open .skinHeader.osdHeader { padding-right: 384px !important; box-sizing: border-box !important; }
+body.cantv-panel-open .videoPlayerContainer video { object-fit: contain; }
+
+@media (max-width: 760px) {
+  .cantv-panel { top: auto; left: 0; width: auto; height: 55vh; border-width: 1px 0 0 0; border-radius: var(--cc-radius) var(--cc-radius) 0 0; }
+  body.cantv-panel-open .videoPlayerContainer, body.cantv-panel-open #videoOsdPage .videoOsdBottom { right: 0 !important; bottom: 55vh !important; }
+  body.cantv-panel-open .skinHeader.osdHeader { width: 100% !important; padding-right: 0 !important; }
+  html body.cantv-panel-open::before { display: none; }
+  .cantv-section { padding-right: 1em; }
+  .cantv-embed { max-width: 160px; max-height: 160px; }
+  .cantv-c-body, .cantv-c-meta { margin-left: 0; }
+  .cantv-c-actions { margin-left: -.3em; }
+  .cantv-replies { margin-left: .6em; }
+}
+
+/* Hide the "add timestamp" button once the timestamp field is showing. */
+.cantv-comp-row:has(.cantv-ts-wrap.on) > .cantv-ts-toggle { display: none; }
+
+/* Times typed in a comment ("1:21:11"): blue, hover previews the frame, click plays from there. */
+.cantv-tslink {
+  background: none; border: none; padding: 0; font: inherit; color: #3ea6ff; cursor: pointer;
+  text-decoration: none; border-radius: 4px;
+}
+.cantv-tslink:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 2px; }
+.cantv-tslink:disabled { cursor: default; }
+
+/* Jellyfin's volume/brightness pop-up sits top-right: move it next to the panel instead of over it. */
+@media (min-width: 761px) {
+  body.cantv-panel-open .iconOsd { right: calc(384px + 3%) !important; }
+}
+
+/* Pinned (admin) */
+.cantv-tag-pin { display: inline-flex; align-items: center; gap: .15em; background: rgba(var(--abyss-accent, 245, 245, 247), .18); }
+.cantv-tag-pin .cantv-ic { font-size: 1.1em; vertical-align: 0; }
+.cantv-c:has(> .cantv-c-head .cantv-tag-pin) { background: rgba(255, 255, 255, .03); border-radius: calc(var(--cc-radius) - 2px); padding-left: .6em; padding-right: .6em; }
+
+.cantv-tag-ep { text-transform: none; letter-spacing: 0; }
+.cantv-c-lead { margin-bottom: .2em; }
+
+/* ===================== v0.1.9 comment layout: avatar column + Reddit-style thread lines ===================== */
+.cantv-scope { --cc-rail: rgba(255, 255, 255, .16); }
+.cantv-scope .cantv-c { padding: .6em 0 .15em; }
+.cantv-scope .cantv-c-row { display: grid; grid-template-columns: var(--av, 36px) minmax(0, 1fr); column-gap: 10px; }
+.cantv-scope .cantv-c-gutter { display: flex; flex-direction: column; align-items: center; }
+.cantv-scope .cantv-c-rail { display: none; flex: 1 1 auto; width: 2px; min-height: 6px; margin-top: 6px; border-radius: 2px; background: var(--cc-rail); }
+.cantv-scope .cantv-c.has-replies > .cantv-c-row .cantv-c-rail { display: block; }
+.cantv-scope .cantv-c-content { min-width: 0; }
+.cantv-scope .cantv-c-head { min-height: var(--av, 36px); flex-wrap: nowrap; gap: .45em; overflow: hidden; }
+.cantv-scope .cantv-c-name { min-width: 0; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cantv-scope .cantv-c-head > :not(.cantv-c-name) { flex: 0 0 auto; }
+.cantv-scope .cantv-c-body, .cantv-scope .cantv-reply .cantv-c-body { margin: 0; }
+.cantv-scope .cantv-c-actions, .cantv-scope .cantv-reply .cantv-c-actions { margin: .3em 0 0 -.35em; gap: .15em; }
+.cantv-scope .cantv-av-del { border-radius: 50%; background: rgba(255, 255, 255, .06); display: inline-block; }
+/* Replies hang off the parent's avatar line; each one gets a curved elbow into its own avatar. */
+.cantv-scope .cantv-replies { margin-left: calc(var(--av, 36px) / 2 - 1px); padding-left: 0; border-left: none; position: relative; }
+.cantv-scope .cantv-replies > * { position: relative; padding-left: 22px; }
+.cantv-scope .cantv-replies > .cantv-reply { padding-top: .5em; border-top: none; }
+.cantv-scope .cantv-replies > .cantv-reply::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 16px; height: calc(.5em + var(--av, 28px) / 2);
+  border-left: 2px solid var(--cc-rail); border-bottom: 2px solid var(--cc-rail); border-bottom-left-radius: 12px;
+}
+.cantv-scope .cantv-replies > :not(.is-last)::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--cc-rail); }
+.cantv-scope .cantv-replies > .cantv-composer { padding-left: .6em; margin: .5em 0 .3em 22px; }
+.cantv-scope .cantv-replies > .cantv-hidden-note { padding-top: .5em; }
+.cantv-scope .cantv-c.is-pinned { background: rgba(255, 255, 255, .03); border-radius: calc(var(--cc-radius) - 2px); padding-left: .5em; padding-right: .5em; }
+
+/* likes / dislikes */
+.cantv-vote {
+  display: inline-flex; align-items: center; gap: .3em; background: none; border: none; color: rgba(255, 255, 255, .7);
+  font: inherit; font-size: .82em; padding: .25em .5em; border-radius: 50px; cursor: pointer; transition: background .15s, color .15s;
+}
+.cantv-vote .cantv-ic { font-size: 1.15em; vertical-align: 0; }
+.cantv-vote:hover:not(:disabled) { background: var(--cc-accent-soft); color: #fff; }
+.cantv-vote.on { color: #fff; background: rgba(var(--abyss-accent, 245, 245, 247), .16); }
+.cantv-vote:disabled { cursor: default; opacity: .6; }
+.cantv-react-add, .cantv-more-btn { color: rgba(255, 255, 255, .6); padding: .25em; }
+.cantv-react-add .cantv-ic, .cantv-more-btn .cantv-ic { font-size: 1.15em; }
+
+/* ⋯ menu */
+.cantv-menu {
+  position: fixed; z-index: 100004; min-width: 11em; padding: .35em; display: flex; flex-direction: column;
+  background: rgba(var(--abyss-glass-tint, 42, 42, 42), .92); box-shadow: 0 8px 30px rgba(0, 0, 0, .35);
+}
+.cantv-menu-item {
+  display: flex; align-items: center; gap: .6em; width: 100%; background: none; border: none; color: #fff; text-align: left;
+  font: inherit; font-size: .9em; padding: .55em .75em; border-radius: 10px; cursor: pointer;
+}
+.cantv-menu-item:hover { background: rgba(255, 255, 255, .08); }
+.cantv-menu-item .cantv-ic { font-size: 1.2em; opacity: .85; }
+.cantv-menu-q { padding: .5em .75em .3em; font-size: .85em; color: rgba(255, 255, 255, .75); }
+
+/* Seek bar: avatars sit in a strip ABOVE the track, so the track itself stays free to click and drag. */
+.sliderContainer .cantv-sb { top: auto; bottom: calc(100% + 6px); height: 24px; }
+.sliderContainer .cantv-sb .cantv-sb-dot { top: 50%; }
+
+/* Comment that matches the spot you're hovering on the track (above Jellyfin's frame preview). */
+.cantv-scrub-tip { position: fixed; z-index: 100003; max-width: 320px; padding: .45em .6em; pointer-events: none; background: rgba(var(--abyss-glass-tint, 42, 42, 42), .92); }
+.cantv-scrub-item { display: flex; align-items: center; gap: .4em; font-size: .85em; min-width: 0; }
+.cantv-scrub-item + .cantv-scrub-item { margin-top: .35em; }
+.cantv-scrub-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; color: rgba(255, 255, 255, .9); }
+.cantv-panel-opts { display: flex; flex-direction: column; gap: .35em; }
+
+/* Your rating lives in the comment box, drawn exactly like the stars next to names (just bigger). */
+.cantv-comp-rate { margin-top: .45em; gap: .8em; }
+.cantv-rate { gap: 0; }
+.cantv-rate-l { color: rgba(255, 255, 255, .75); font-size: .9em; margin-right: .5em; }
+.cantv-star-btn { font-size: 18px; line-height: 1; padding: 0 1px; color: rgba(255, 255, 255, .22); }
+.cantv-star-btn.on { color: #f5c518; }
+.cantv-star-btn.hover { color: #f5c518; opacity: .75; transform: none; }
+.cantv-scope { --cc-rail: rgba(255, 255, 255, .22); }
+
+/* Composer shaped like a comment (picture column, name + your stars, text box, ticks, Post). No extra glass box. */
+.cantv-scope .cantv-composer.cantv-comp-like { background: none; border: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: .6em 0 .4em; margin: .3em 0 .8em; }
+.cantv-scope .cantv-comp-like .cantv-comp-head { gap: .6em; margin-bottom: .35em; }
+.cantv-scope .cantv-comp-like .cantv-ta { background: rgba(0, 0, 0, .3); }
+.cantv-scope .cantv-comp-like .cantv-star-btn { font-size: 15px; }
+.cantv-panel .cantv-composer.cantv-comp-like { background: rgba(255, 255, 255, .05); border-radius: 16px; padding: 10px; margin: 10px 0 0; }
+.cantv-scope .cantv-replies > .cantv-composer.cantv-comp-like { margin-left: 22px; padding-left: 0; }
+
+/* A hair bigger (owner, Nov 6). */
+.cantv-scope .cantv-c-body { font-size: 1.02em; line-height: 1.5; }
+.cantv-scope .cantv-c-name { font-size: 1.02em; }
+.cantv-scope .cantv-c-when, .cantv-scope .cantv-c-edited { font-size: .85em; }
+.cantv-scope .cantv-act, .cantv-scope .cantv-vote, .cantv-scope .cantv-react { font-size: .87em; }
+.cantv-scope .cantv-tag { font-size: .74em; }
+.cantv-scope .cantv-ta { font-size: 1em; }
+.cantv-scope .cantv-check { font-size: .95em; }
+
+/* Your rating stars by your name: bigger (owner, Nov 6). */
+.cantv-scope .cantv-comp-like .cantv-star-btn { font-size: 22px; padding: 0 2px; }
+.cantv-scope .cantv-comp-like .cantv-comp-head { align-items: center; }
+
+/* ===================== profiles ===================== */
+.cantv-user { cursor: pointer; }
+button.cantv-c-name { background: none; border: none; padding: 0; color: inherit; font: inherit; font-weight: 600; cursor: pointer; text-align: left; }
+button.cantv-c-name:hover { text-decoration: underline; text-underline-offset: 2px; }
+.cantv-av.cantv-user:hover { box-shadow: 0 0 0 2px rgba(var(--abyss-accent, 245, 245, 247), .7); }
+body.cantv-p-open { overflow: hidden; }
+.cantv-p-ov {
+  position: fixed; inset: 0; z-index: 100000; background: rgba(0, 0, 0, .6); display: flex; justify-content: center;
+  overflow-y: auto; padding: 4vh 1em; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+.cantv-p-sheet {
+  width: min(1100px, 100%); height: max-content; border-radius: 24px; overflow: hidden; position: relative;
+  background: rgba(var(--abyss-glass-tint, 42, 42, 42), .82); -webkit-backdrop-filter: blur(var(--abyss-backdrop-blur, 23px)); backdrop-filter: blur(var(--abyss-backdrop-blur, 23px));
+  box-shadow: 0 10px 60px rgba(0, 0, 0, .5); animation: cantv-pop .35s var(--cc-ease);
+}
+.cantv-p-loading { padding: 3em; text-align: center; }
+.cantv-p-hero { position: relative; min-height: 230px; display: flex; align-items: flex-end; }
+.cantv-p-backdrop { position: absolute; inset: 0; background-size: cover; background-position: center 25%; filter: saturate(1.05); }
+.cantv-p-backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16, 16, 16, .1) 0%, rgba(var(--abyss-glass-tint, 42, 42, 42), .95) 100%); }
+.cantv-p-id { position: relative; display: flex; align-items: flex-end; gap: 1.2em; padding: 1.6em 1.8em 1.2em; width: 100%; box-sizing: border-box; }
+.cantv-p-id > .cantv-av { box-shadow: 0 0 0 4px rgba(var(--abyss-glass-tint, 42, 42, 42), .9), 0 8px 30px rgba(0, 0, 0, .4); }
+.cantv-p-id .cantv-av-init { font-size: 2.2em; }
+.cantv-p-who { flex: 1 1 auto; min-width: 0; }
+.cantv-p-who h2 { margin: 0 0 .15em; font-size: 2em; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cantv-p-actions { display: flex; gap: .6em; align-items: center; flex-wrap: wrap; margin-top: .6em; }
+.cantv-p-taste { display: inline-flex; align-items: center; gap: .35em; padding: .35em .9em; border-radius: 50px; background: rgba(255, 255, 255, .1); font-size: .9em; }
+.cantv-p-taste .cantv-ic { color: #ff6b8a; }
+.cantv-p-close { position: absolute; top: .8em; right: .8em; background: rgba(0, 0, 0, .35); }
+.cantv-p-body { padding: .4em 1.8em 2em; }
+.cantv-p-note { display: flex; align-items: center; gap: .4em; margin: .2em 0 .6em; }
+.cantv-p-sec { margin-top: 1.4em; }
+.cantv-p-sec > h3 { margin: 0 0 .6em; font-size: 1.15em; font-weight: 600; }
+.cantv-p-row { display: flex; gap: 14px; overflow-x: auto; padding-bottom: .5em; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .2) transparent; }
+.cantv-p-card { flex: 0 0 auto; width: 132px; background: none; border: none; padding: 0; color: #fff; text-align: left; cursor: pointer; font: inherit; }
+.cantv-p-poster { position: relative; width: 132px; aspect-ratio: 2 / 3; border-radius: var(--abyss-radius, 12px); overflow: hidden; background: rgba(255, 255, 255, .06); transition: transform .2s var(--cc-ease); }
+.cantv-p-card:hover .cantv-p-poster { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0, 0, 0, .4); }
+.cantv-p-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cantv-p-noimg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: .5em; font-size: .8em; color: rgba(255, 255, 255, .6); }
+.cantv-p-prog { position: absolute; left: 6px; right: 6px; bottom: 6px; height: 4px; border-radius: 4px; background: rgba(0, 0, 0, .5); overflow: hidden; }
+.cantv-p-prog span { display: block; height: 100%; background: rgb(var(--abyss-accent, 245, 245, 247)); border-radius: 4px; }
+.cantv-p-rating { position: absolute; left: 6px; bottom: 6px; padding: 2px 6px; border-radius: 50px; background: rgba(0, 0, 0, .6); }
+.cantv-p-name { margin-top: .45em; font-size: .88em; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cantv-p-sub { font-size: .78em; color: rgba(255, 255, 255, .6); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cantv-p-stats { display: flex; flex-wrap: wrap; gap: 1.6em 2.4em; padding: 1em 1.3em; align-items: center; }
+.cantv-p-stat-v { font-size: 1.6em; font-weight: 600; }
+.cantv-p-stat-l { font-size: .82em; color: rgba(255, 255, 255, .65); }
+.cantv-p-genres { display: flex; gap: .4em; flex-wrap: wrap; flex-basis: 100%; }
+.cantv-p-genres .cantv-tag { text-transform: none; font-size: .8em; letter-spacing: 0; }
+.cantv-p-comments { display: flex; flex-direction: column; gap: .2em; margin-top: .8em; }
+.cantv-p-citem { padding: .4em 0; border-top: 1px solid rgba(255, 255, 255, .06); }
+.cantv-p-ctitle { display: inline-flex; align-items: center; gap: .3em; background: none; border: none; color: rgba(255, 255, 255, .65); font: inherit; font-size: .82em; cursor: pointer; padding: 0; }
+.cantv-p-ctitle:hover { color: #fff; }
+@media (max-width: 760px) {
+  .cantv-p-ov { padding: 0; }
+  .cantv-p-sheet { border-radius: 0; min-height: 100%; }
+  .cantv-p-id { padding: 1.2em 1em 1em; }
+  .cantv-p-body { padding: .4em 1em 2em; }
+  .cantv-p-who h2 { font-size: 1.5em; }
+}
+
+/* With comment avatars on the seek bar, lift Jellyfin's frame/chapter preview so it clears the strip. */
+body.cantv-sb-on .sliderBubble { translate: 0 -32px; }
+
+/* Profile: the comment a reply answers, shown above it (dimmed, no buttons). */
+.cantv-scope .cantv-p-parent > .cantv-c-row { opacity: .72; }
+.cantv-scope .cantv-p-parent > .cantv-c-row .cantv-c-actions { display: none; }
+.cantv-scope .cantv-p-parent > .cantv-c-row .cantv-c-body { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ===================== polish: Jellyfin/Abyss components ===================== */
+/* Jellyfin's dropdown, inline (no label): keep Abyss's look, just size it and seat the arrow like .trackSelections does. */
+.cantv-scope .cantv-jfsel { margin: 0; display: inline-flex; align-items: center; position: relative; }
+.cantv-scope .cantv-jfsel .emby-select { width: auto; min-width: 9em; max-width: 24em; font-size: .92em; padding-left: .7em; }
+.cantv-scope .cantv-jfsel .selectArrowContainer { top: 50%; transform: translateY(-50%); }
+.cantv-scope .cantv-jfsel .selectArrow { margin-top: .2em; }
+.cantv-scope .cantv-tools { align-items: center; }
+/* Buttons: Abyss's 12px radius (like Play), not pills. */
+.cantv-scope .cantv-btn { border-radius: var(--abyss-radius, 12px); padding: .5em 1.3em; }
+.cantv-scope .cantv-btn-ghost { background: rgba(255, 255, 255, .1); }
+.cantv-scope .cantv-btn-ghost:hover { background: rgba(255, 255, 255, .16); transform: none; }
+.cantv-scope .cantv-act:hover, .cantv-scope .cantv-vote:hover:not(:disabled), .cantv-scope .cantv-iconbtn:hover { background-color: rgba(0, 0, 0, .4); }
+/* Text box: Abyss's emby-textarea border/focus, our sizing. */
+.cantv-scope .cantv-ta.emby-textarea { border-radius: 8px; background: rgba(0, 0, 0, .3); padding: .6em .75em; }
+/* New comments ease in; everything else stays put on refresh. */
+.cantv-scope .cantv-c.is-new { animation: cantv-pop .45s var(--cc-ease) both; }
+.cantv-menu { animation: cantv-pop .18s var(--cc-ease); }
+/* Profile: Jellyfin cards in a row, Abyss does the rest. */
+.cantv-p-row.itemsContainer { display: flex; flex-wrap: nowrap; gap: 0; overflow-x: auto; scrollbar-width: none; padding: .2em 0 .4em; }
+.cantv-p-row.itemsContainer::-webkit-scrollbar { display: none; }
+.cantv-p-row .card.cantv-p-card { width: 150px; flex: 0 0 auto; padding: 0 .4em; box-sizing: border-box; cursor: pointer; }
+.cantv-p-row .card.cantv-p-card:first-child { padding-left: 0; }
+.cantv-p-row .cardScalable { position: relative; }
+.cantv-p-row .cantv-p-prog, .cantv-p-row .cantv-p-rating { z-index: 2; }
+.cantv-p-sec > .sectionTitle { margin: 0 0 .5em; font-size: 1.3em; }
+
+.cantv-p-row .card.cantv-p-card { width: 172px; }
+
+/* ===================== consistency: Abyss's own recipe for every surface ===================== */
+/* Dialog-like surfaces (menu, modal, toast, profile sheet): same as Abyss's .dialog / .toast / action sheets. */
+.cantv-menu, .cantv-modal, .cantv-toast, .cantv-p-sheet {
+  background-color: rgba(var(--abyss-glass-tint, 42, 42, 42), .69) !important;
+  -webkit-backdrop-filter: blur(var(--abyss-glass-blur, 15px)) !important; backdrop-filter: blur(var(--abyss-glass-blur, 15px)) !important;
+  border: 1px solid rgba(245, 245, 247, .2) !important; border-radius: 24px !important;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, .25);
+}
+.cantv-p-sheet { background-color: rgba(var(--abyss-glass-tint, 42, 42, 42), .78) !important; }
+/* Small floating tips over the video or text: same glass, card radius. */
+.cantv-react-pick, .cantv-sb-bubble, .cantv-scrub-tip, .cantv-fram-tip {
+  background-color: rgba(var(--abyss-glass-tint, 42, 42, 42), .82) !important;
+  -webkit-backdrop-filter: blur(var(--abyss-glass-blur, 15px)) !important; backdrop-filter: blur(var(--abyss-glass-blur, 15px)) !important;
+  border: 1px solid rgba(245, 245, 247, .2) !important; border-radius: var(--abyss-radius, 12px) !important;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, .25);
+}
+/* Menu rows behave like Abyss's action-sheet items: white with dark bold text on hover. */
+.cantv-menu { padding: .6em !important; min-width: 12em; }
+.cantv-menu-item { border-radius: var(--abyss-radius, 12px); font-size: .95em; padding: .6em .8em; transition: background .15s var(--cc-ease), color .15s; }
+.cantv-menu-item:hover { background: rgb(var(--abyss-accent, 245, 245, 247)) !important; color: #121212; font-weight: 700; }
+.cantv-menu-item.cantv-danger:hover { background: var(--jf-palette-error-main, #f92672) !important; color: #fff !important; }
+/* Toast: Abyss toast look, bottom centre. */
+.cantv-toast { padding: .75em 1.3em !important; font-size: .95em; }
+/* Modal (edit history, report): roomy like Abyss dialogs. */
+.cantv-modal { padding: 1.2em 1.4em !important; }
+.cantv-modal-head h3 { font-weight: 600; }
+/* Icon buttons: Abyss's 12px radius and dark hover, everywhere. */
+.cantv-iconbtn { border-radius: var(--abyss-radius, 12px) !important; padding: 7px; }
+.cantv-iconbtn:hover { background-color: rgba(0, 0, 0, .4) !important; }
+/* Checkboxes: Abyss's checkbox (8px-rounded outline, soft accent border, accent fill, dark check, accent focus ring). */
+.cantv-check input[type="checkbox"] {
+  width: 1.25em; height: 1.25em; border-radius: 6px; border: 2px solid rgba(var(--abyss-accent, 245, 245, 247), .3);
+  transition: background .2s var(--cc-ease), border-color .2s var(--cc-ease);
+}
+.cantv-check input[type="checkbox"]:hover { border-color: rgba(var(--abyss-accent, 245, 245, 247), .55); }
+.cantv-check input[type="checkbox"]:checked { background: rgb(var(--abyss-accent, 245, 245, 247)); border-color: rgb(var(--abyss-accent, 245, 245, 247)); }
+.cantv-check input[type="checkbox"]:focus-visible { outline: 2px solid rgba(var(--abyss-accent, 245, 245, 247), .4); outline-offset: 2px; }
+/* Text field focus: Abyss's accent border. */
+.cantv-scope .cantv-ta:focus, .cantv-ts-in:focus { border-color: rgba(var(--abyss-accent, 245, 245, 247), .4) !important; outline: none; }
+.cantv-ts-wrap { border-radius: 8px; }
+.cantv-lightbox img { border-radius: var(--abyss-radius, 12px); }
+
+/* Profile loading skeleton */
+.cantv-skel { background: linear-gradient(90deg, rgba(255, 255, 255, .05) 0%, rgba(255, 255, 255, .11) 40%, rgba(255, 255, 255, .05) 80%); background-size: 300% 100%; animation: cantv-shimmer 1.3s ease-in-out infinite; border-radius: 8px; }
+.cantv-p-backdrop.cantv-skel { border-radius: 0; }
+.cantv-skel-line { height: .9em; margin-top: .5em; }
+.cantv-skel-title { height: 1.2em; width: 8em; margin: 0 0 .7em; }
+.cantv-skel-row { display: flex; gap: 14px; overflow: hidden; }
+.cantv-skel-card { flex: 0 0 auto; width: 150px; aspect-ratio: 2 / 3; border-radius: var(--abyss-radius, 12px); }
+@keyframes cantv-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.cantv-p-sheet:not(.is-loading) .cantv-p-body { animation: cantv-pop .35s var(--cc-ease); }
+
+/* Profile shown inline on Jellyfin's own Profile page (same card as the pop-up, no close button). */
+.cantv-p-sheet.cantv-p-inline { width: auto; max-width: none; margin: 1.4em 0 1.8em; animation: none; }
+.cantv-p-inline .cantv-p-close { display: none; }
+.cantv-p-inline .cantv-p-hero { min-height: 170px; }
+a.cantv-btn { text-decoration: none; }
+/* Same column as Jellyfin's picture card above it (.readOnlyContent is 54em, centred). */
+.cantv-p-sheet.cantv-p-inline { max-width: 54em; margin-left: auto; margin-right: auto; }
+
+/* ===================== 4-tier ratings (Nov 8: Ass · Bad · I like it · I love it, replaces stars) ===================== */
+.cantv-scope { --cc-t-ass: #ff6b6b; --cc-t-bad: #f0a35e; --cc-t-like: #8fdca6; --cc-t-love: #46d369; }
+.cantv-tier-ic { display: inline-flex; align-items: center; line-height: 1; }
+.cantv-tier-ic .material-icons { font-size: 1.15em; line-height: 1; }
+.cantv-tier-ic .cantv-dthumb { width: 1.3em; height: 1.3em; display: block; flex: none; }
+/* The chip by a name / on a poster */
+.cantv-tier { display: inline-flex; align-items: center; gap: .3em; font-size: 12px; color: rgba(255, 255, 255, .8); white-space: nowrap; }
+.cantv-tier-ass .cantv-tier-ic { color: var(--cc-t-ass); }
+.cantv-tier-bad .cantv-tier-ic { color: var(--cc-t-bad); }
+.cantv-tier-like .cantv-tier-ic { color: var(--cc-t-like); }
+.cantv-tier-love .cantv-tier-ic { color: var(--cc-t-love); }
+/* The picker in the comment box: Abyss-style glass pills, the picked one lit in its colour */
+.cantv-scope .cantv-comp-like .cantv-comp-head { flex-wrap: wrap; row-gap: .4em; }
+.cantv-rate { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .35em; }
+.cantv-tier-btn, .cantv-notint {
+  display: inline-flex; align-items: center; gap: .35em; padding: .32em .75em; border-radius: 50px; cursor: pointer;
+  font: inherit; font-size: .86em; line-height: 1.2; color: rgba(255, 255, 255, .72);
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1);
+  transition: background .15s var(--cc-ease, ease), color .15s, border-color .15s, transform .15s var(--cc-ease, ease);
+}
+.cantv-tier-btn .cantv-tier-ic { color: rgba(255, 255, 255, .55); transition: color .15s; }
+.cantv-tier-btn:hover, .cantv-notint:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.cantv-tier-btn:active, .cantv-notint:active { transform: scale(.96); }
+.cantv-tier-btn:focus:not(:focus-visible), .cantv-notint:focus:not(:focus-visible) { outline: none; }
+.cantv-tier-btn.on { color: #fff; background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .28); }
+.cantv-tier-btn.cantv-tier-ass:hover .cantv-tier-ic, .cantv-tier-btn.cantv-tier-ass.on .cantv-tier-ic { color: var(--cc-t-ass); }
+.cantv-tier-btn.cantv-tier-bad:hover .cantv-tier-ic, .cantv-tier-btn.cantv-tier-bad.on .cantv-tier-ic { color: var(--cc-t-bad); }
+.cantv-tier-btn.cantv-tier-like:hover .cantv-tier-ic, .cantv-tier-btn.cantv-tier-like.on .cantv-tier-ic { color: var(--cc-t-like); }
+.cantv-tier-btn.cantv-tier-love:hover .cantv-tier-ic, .cantv-tier-btn.cantv-tier-love.on .cantv-tier-ic { color: var(--cc-t-love); }
+.cantv-tier-btn.cantv-tier-ass.on { background: rgba(255, 107, 107, .14); border-color: rgba(255, 107, 107, .4); }
+.cantv-tier-btn.cantv-tier-bad.on { background: rgba(240, 163, 94, .14); border-color: rgba(240, 163, 94, .4); }
+.cantv-tier-btn.cantv-tier-like.on { background: rgba(143, 220, 166, .13); border-color: rgba(143, 220, 166, .38); }
+.cantv-tier-btn.cantv-tier-love.on { background: rgba(70, 211, 105, .15); border-color: rgba(70, 211, 105, .42); }
+.cantv-notint { margin-left: .35em; color: rgba(255, 255, 255, .5); background: none; border-style: dashed; }
+.cantv-notint .cantv-ic { font-size: 1.05em; }
+.cantv-notint.on { color: #fff; border-style: solid; border-color: rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .1); }
+/* Player panel: icons only, except the one you picked */
+.cantv-composer.compact .cantv-tier-btn { padding: .3em .55em; }
+.cantv-composer.compact .cantv-tier-btn:not(.on) .cantv-tier-l, .cantv-composer.compact .cantv-notint { display: none; }
+/* Poster badge on profiles */
+.cantv-p-rating .cantv-tier { font-size: 13px; }
+/* Your private "Not interested" row */
+.cantv-p-private .sectionTitle { display: flex; align-items: center; gap: .35em; }
+.cantv-p-private .sectionTitle .cantv-ic { font-size: .85em; opacity: .7; }
+.cantv-p-note { font-size: .85em; margin: -.4em 0 .6em; }
+.cantv-p-undo {
+  position: absolute; top: 6px; right: 6px; z-index: 3; width: 30px; height: 30px; border-radius: 50%; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; color: #fff; background: rgba(0, 0, 0, .6);
+  opacity: 0; transition: opacity .15s;
+}
+.cantv-p-card:hover .cantv-p-undo, .cantv-p-undo:focus-visible { opacity: 1; }
+@media (hover: none) { .cantv-p-undo { opacity: 1; } }
+.cantv-p-undo .cantv-ic { font-size: 18px; }
+/* Discover: titles you rated Ass/Bad or marked Not interested disappear at once */
+#cantv-discover .card.cantv-avoided { display: none !important; }
+
+/* ---------- hover cards (desktop): Abyss glass, theme accent, grows out of the card ---------- */
+.cantv-hc {
+  position: fixed; z-index: 1200; overflow: visible; padding: 0 !important;
+  background: var(--cc-glass-strong) !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .6), 0 3px 10px rgba(0, 0, 0, .55);
+  opacity: .4; transition: transform .3s var(--cc-ease), opacity .2s ease;
+  will-change: transform;
+}
+.cantv-hc.open { opacity: 1; }
+.cantv-hc.closing { opacity: 0; pointer-events: none; transition: transform .26s var(--cc-ease), opacity .26s ease; }
+.cantv-hc-media {
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden; cursor: pointer; background: #000;
+  border-radius: var(--cc-radius) var(--cc-radius) 0 0;
+}
+.cantv-hc-media::before { /* tall cards: the poster, blurred, until the landscape art loads (sits under .cantv-hc-still) */
+  content: ""; position: absolute; inset: -24px; background: var(--hc-poster, none) center / cover no-repeat;
+  filter: blur(18px) brightness(.75); transform: scale(1.1); pointer-events: none;
+}
+.cantv-hc-media::after { /* the image melts into the glass below */
+  content: ""; position: absolute; inset: auto 0 0 0; height: 38%; pointer-events: none;
+  background: linear-gradient(to top, var(--cc-glass-strong), transparent);
+}
+.cantv-hc-still, .cantv-hc-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cantv-hc-still { opacity: 0; transition: opacity .25s ease; }
+.cantv-hc-still.ready { opacity: 1; }
+.cantv-hc-media { background: rgba(255, 255, 255, .04); }
+.cantv-hc-video { opacity: 0; transition: opacity .4s ease; }
+.cantv-hc-media.playing .cantv-hc-video { opacity: 1; }
+.cantv-hc-logo {
+  position: absolute; left: 6%; bottom: 14%; z-index: 2; max-width: 52%; max-height: 34%; object-fit: contain; object-position: left bottom;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .7)); transition: transform .5s var(--cc-ease); transform-origin: left bottom;
+}
+.cantv-hc-media.playing .cantv-hc-logo { transform: scale(.82); }
+.cantv-hc-name { position: absolute; left: 6%; right: 30%; bottom: 14%; z-index: 2; font-size: 1.35em; font-weight: 700; line-height: 1.15; text-shadow: 0 2px 8px rgba(0, 0, 0, .8); }
+.cantv-hc-badge {
+  position: absolute; left: 50%; bottom: 0; z-index: 3; transform: translateX(-50%);
+  padding: .25em .8em; border-radius: calc(var(--cc-radius) / 2) calc(var(--cc-radius) / 2) 0 0;
+  /* Colours from the Sampler admin page (Settings → "New" tag colour), same as the apps; white by default. */
+  background: var(--cantv-badge-bg, #FFFFFF); color: var(--cantv-badge-fg, #141414); font-weight: 700; font-size: .85em; white-space: nowrap;
+}
+.cantv-hc-sound {
+  position: absolute; right: 4%; bottom: 14%; z-index: 3; width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 18px; color: #fff; cursor: pointer;
+  background: rgba(0, 0, 0, .35); border: 1px solid rgba(255, 255, 255, .4); opacity: 0; transition: opacity .3s ease, background .15s;
+}
+.cantv-hc-media.playing .cantv-hc-sound { opacity: 1; }
+.cantv-hc-sound:hover { background: rgba(255, 255, 255, .18); }
+.cantv-hc-body { padding: .95em 1.1em 1.1em; display: flex; flex-direction: column; gap: .7em; font-size: 1.05em; }
+.cantv-hc-skel { height: 1.6em; border-radius: 8px; }
+.cantv-hc-skel.short { width: 60%; }
+.cantv-hc-row { display: flex; align-items: center; gap: .5em; }
+.cantv-hc-btn {
+  width: 2.5em; height: 2.5em; border-radius: 50%; flex: none; padding: 0; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 16px; color: #fff;
+  background: rgba(255, 255, 255, .06); border: 1.5px solid rgba(255, 255, 255, .45);
+  transition: border-color .15s, background .15s, transform .15s var(--cc-ease);
+}
+.cantv-hc-btn .material-icons { font-size: 1.45em; }
+.cantv-hc-btn:hover { border-color: #fff; background: rgba(255, 255, 255, .14); }
+.cantv-hc-btn.primary { background: var(--cc-accent); border-color: var(--cc-accent); color: #121212; }
+.cantv-hc-btn.primary:hover { transform: scale(1.06); background: var(--cc-accent); }
+.cantv-hc-btn .cantv-tier-ic { font-size: 1.3em; }
+.cantv-hc-btn.cantv-hc-fav.on .material-icons { color: #ff4d5e; }
+/* Like button on Jellyfin's plain card hover (✓ ♥ 👍 ⋮) and its tier tray (fixed, so the card never clips it) */
+.cantv-ov-like { --cc-t-ass: #ff6b6b; --cc-t-bad: #f0a35e; --cc-t-like: #8fdca6; --cc-t-love: #46d369; }
+.cantv-ov-like .cantv-tier-ic { font-size: 1.25em; }
+.cantv-ov-tray {
+  position: fixed; z-index: 1001; display: flex; gap: .15em; padding: .3em .4em; border-radius: 50px !important;
+  background: var(--cc-glass-strong) !important; box-shadow: 0 6px 18px rgba(0, 0, 0, .5);
+  opacity: 0; pointer-events: none; transform: translateY(.3em) scale(.92); transition: opacity .15s ease, transform .2s var(--cc-ease);
+}
+.cantv-ov-tray.on { opacity: 1; pointer-events: auto; transform: none; }
+.cantv-ov-tray::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: .8em; } /* hover bridge down to the button */
+.cantv-ov-tray .cantv-tier-btn { font-size: 17px; padding: .3em; border-radius: 50%; }
+.cantv-hc-rate { position: relative; display: inline-flex; }
+.cantv-hc-tray { /* opens BELOW the button, so it never covers the logo/title on the image */
+  position: absolute; left: 50%; top: calc(100% + .45em); transform: translate(-50%, -.3em) scale(.92); z-index: 4;
+  display: flex; gap: .15em; padding: .3em .4em; border-radius: 50px !important; background: var(--cc-glass-strong) !important;
+  opacity: 0; pointer-events: none; transition: opacity .15s ease, transform .2s var(--cc-ease); box-shadow: 0 6px 18px rgba(0, 0, 0, .5);
+}
+.cantv-hc-rate:hover .cantv-hc-tray, .cantv-hc-rate:focus-within .cantv-hc-tray { opacity: 1; pointer-events: auto; transform: translate(-50%, 0) scale(1); }
+.cantv-hc-tray::after { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: .6em; } /* hover bridge to the button */
+.cantv-hc-tray .cantv-tier-btn { font-size: 17px; padding: .3em; border-radius: 50%; }
+.cantv-hc-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .55em; color: rgba(255, 255, 255, .8); font-size: .92em; }
+.cantv-hc-box { border: 1px solid rgba(255, 255, 255, .5); border-radius: 4px; padding: 0 .4em; line-height: 1.5; }
+.cantv-hc-box.small { font-size: .82em; font-weight: 700; }
+.cantv-hc-spatial { display: inline-flex; align-items: center; gap: .25em; font-size: .9em; }
+.cantv-hc-moods { display: flex; flex-wrap: wrap; align-items: center; gap: .45em; font-size: .95em; }
+.cantv-hc-sched { display: flex; align-items: center; gap: .35em; font-size: .88em; opacity: .85; margin: -.1em 0 .45em; }
+.cantv-hc-sched .cantv-ic { font-size: 1.1em; }
+.cantv-hc-dot { color: rgba(255, 255, 255, .4); font-size: .8em; }
+@media (prefers-reduced-motion: reduce) { .cantv-hc, .cantv-hc.closing { transition: opacity .15s ease; transform: none !important; } }
+
+.card.cantv-hc-src .cardBox { opacity: 0; transition: opacity .15s ease; } /* the hover card stands in for it */
+.card.cantv-hc-back .cardBox { transition: opacity .3s ease .05s; }
+.cantv-hc { display: flex; flex-direction: column; }
+.cantv-hc-body { flex: 1 1 auto; }
+
+.cantv-hc-logo, .cantv-hc-name, .cantv-hc-sound { transition: opacity .6s ease, transform .5s var(--cc-ease); }
+.cantv-hc-media.playing.idle .cantv-hc-logo, .cantv-hc-media.playing.idle .cantv-hc-name, .cantv-hc-media.playing.idle .cantv-hc-sound { opacity: 0; }
+.cantv-hc-video { transition: opacity .4s ease, transform .4s ease; transform: scale(var(--cantv-crop, 1)); }
+
+/* our own captions on hover-card clips: a little above the bottom, clear of the fade */
+.cantv-hc-media { container-type: inline-size; }
+.cantv-hc-cap { position: absolute; left: 6%; right: 6%; bottom: 24%; z-index: 4; text-align: center; pointer-events: none; opacity: 0; transition: opacity .15s; }
+.cantv-hc-cap.on { opacity: 1; }
+.cantv-hc-cap { color: #fff; font-weight: 400; text-shadow: #000 0 0 7px; }
+.cantv-hc-cap span { display: table; margin: .1em auto 0; padding: 0 .2em; font-size: calc(clamp(11px, 3.7cqw, 20px) * var(--cap-scale, 1)); line-height: 1.25; background: var(--cap-bg, transparent); }
+.cantv-hc-media.playing .cantv-hc-cap ~ .cantv-hc-logo { opacity: .0; }
+
+/* Spotlight clip, owned by the page and sitting right behind the (see-through) Spotlight iframe */
+.cantv-spot-pwrap {
+  position: absolute; z-index: 0; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .4s ease;
+  /* Abyss Spotlight's own #backdrop mask, so the clip fades into the page exactly like the artwork does */
+  -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%), linear-gradient(to right, transparent 0%, black 25%, black 70%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 26%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, black 40%, transparent 100%), linear-gradient(to right, transparent 0%, black 25%, black 70%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 26%);
+  mask-composite: intersect;
+}
+.cantv-spot-pwrap.on { opacity: 1; }
+.cantv-spot-pvideo { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--cantv-crop, 1)); }
+
+/* captions handed to another page area (cantvClips.captions) */
+.cantv-cap-ext { text-align: center; pointer-events: none; opacity: 0; transition: opacity .15s; }
+.cantv-cap-ext.on { opacity: 1; }
+.cantv-cap-ext { color: #fff; font-weight: 400; text-shadow: #000 0 0 7px; }
+.cantv-cap-ext span { display: table; margin: .12em auto 0; padding: 0 .2em; font-size: calc(clamp(16px, 1.6vw, 34px) * var(--cap-scale, 1)); line-height: 1.3; background: var(--cap-bg, transparent); }
+
+/* language flags, bottom right of the hover card: original / your dub / your subtitles / one more language you use */
+.cantv-hc-langs { margin-left: auto; display: inline-flex; align-items: center; gap: .45em; flex: none; }
+.cantv-hc-flag { display: inline-flex; align-items: center; gap: 2px; cursor: default; }
+.cantv-hc-flagimg { position: relative; display: inline-block; width: 20px; height: 15px; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, .28); }
+.cantv-hc-flagimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cantv-hc-flag .material-icons { font-size: 12px; opacity: .75; }
+.cantv-hc-flag.na .cantv-hc-flagimg img { filter: grayscale(1) brightness(.55); }
+.cantv-hc-flag.na .cantv-hc-flagimg::after { content: ""; position: absolute; left: -3px; right: -3px; top: 50%; height: 2px; background: rgba(255, 255, 255, .9); transform: rotate(-35deg); }
+.cantv-hc-flag.na .material-icons { opacity: .4; }
+.cantv-hc-moods { flex-wrap: nowrap; }
+
+/* "Sign in another device" + "Continue in browser" (0.5.47) */
+.cantv-si p { line-height: 1.45; }
+.cantv-si-warn { color: #e8c27a; font-size: .9em; }
+.cantv-si-note { color: rgba(255, 255, 255, .7); font-size: .9em; }
+.cantv-si-qr { display: flex; justify-content: center; margin: .6em 0; }
+.cantv-si-qr svg { width: 220px; height: 220px; max-width: 70vw; max-height: 70vw; border-radius: 8px; }
+.cantv-si-input { box-sizing: border-box; width: 100%; margin: .3em 0; padding: .5em; border-radius: 6px; border: 1px solid rgba(255, 255, 255, .25); background: rgba(0, 0, 0, .35); color: #fff; font: inherit; font-size: .85em; }
+.cantv-si-row { display: flex; align-items: center; gap: .8em; flex-wrap: wrap; margin: .4em 0; }
+.cantv-si-left { color: rgba(255, 255, 255, .7); font-size: .9em; }
+.cantv-si h4 { margin: 1.2em 0 .4em; }
+.cantv-si-item { display: flex; align-items: center; justify-content: space-between; gap: .8em; padding: .45em 0; border-top: 1px solid rgba(255, 255, 255, .1); }

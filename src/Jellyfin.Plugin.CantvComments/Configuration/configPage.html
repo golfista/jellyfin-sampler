@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sampler</title>
+</head>
+<body>
+<div id="cantvCommentsConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-select,emby-checkbox">
+  <div data-role="content">
+    <div class="content-primary">
+      <h2 class="sectionTitle">Sampler</h2>
+
+      <div class="cc-tabs">
+        <button type="button" data-tab="promos" class="cc-tab">Promotions</button>
+        <button type="button" data-tab="groups" class="cc-tab">Groups</button>
+        <button type="button" data-tab="taste" class="cc-tab">Taste</button>
+        <button type="button" data-tab="previews" class="cc-tab">Previews</button>
+        <button type="button" data-tab="settings" class="cc-tab">Settings</button>
+        <button type="button" data-tab="moderation" class="cc-tab">Moderation</button>
+        <button type="button" data-tab="log" class="cc-tab">Admin log</button>
+      </div>
+
+      <!-- ================= Promotions ================= -->
+      <div class="cc-pane" data-pane="promos">
+        <div class="fieldDescription">Titles recommended on Home's banner (web Spotlight and the Selfish apps), shown as "Recommended by admins" or with a label. People never see which group a promotion went to or who else got it. Titles someone rated Ass/Bad or marked Not interested never show for them.</div>
+        <h3>Promotions</h3>
+        <div id="cc-promos">Loading…</div>
+
+        <h3 id="cc-pf-title">New promotion</h3>
+        <form id="cc-pf" class="cc-box">
+          <input type="hidden" id="cc-pf-id" value="0" />
+          <div class="inputContainer">
+            <input is="emby-input" type="text" id="cc-pf-q" label="Find a movie or show" autocomplete="off" />
+          </div>
+          <div id="cc-pf-results" class="cc-results"></div>
+          <div id="cc-pf-picked" class="cc-picked cc-muted">No title picked yet.</div>
+          <input type="hidden" id="cc-pf-key" />
+          <div class="selectContainer">
+            <select is="emby-select" id="cc-pf-label" label="Label">
+              <option value="auto">Automatic (New season / New episode / Just added, else Recommended by admins)</option>
+              <option value="recommended">Recommended by admins</option>
+              <option value="newSeason">New season</option>
+              <option value="newEpisode">New episode</option>
+              <option value="justAdded">Just added</option>
+              <option value="custom">Custom text</option>
+            </select>
+          </div>
+          <div class="inputContainer">
+            <input is="emby-input" type="text" id="cc-pf-note" maxlength="80" label="Note / custom label text (optional, 80 characters)" />
+          </div>
+          <div class="cc-row">
+            <label class="cc-inline"><input type="radio" name="cc-pf-aud" value="all" checked /> Everyone</label>
+            <label class="cc-inline"><input type="radio" name="cc-pf-aud" value="targets" /> Only these groups / people:</label>
+          </div>
+          <div id="cc-pf-targets" class="cc-targets" hidden>
+            <div class="cc-sub">Groups</div><div id="cc-pf-groups" class="cc-checks"></div>
+            <div class="cc-sub">People</div><div id="cc-pf-users" class="cc-checks"></div>
+          </div>
+          <label class="cc-inline"><input type="checkbox" id="cc-pf-anime" checked /> Anime-aware: skip anime titles for people who (almost) never watch anime</label>
+          <div class="cc-row">
+            <label class="cc-field">Starts <input type="datetime-local" id="cc-pf-start" /></label>
+            <label class="cc-field">Ends <input type="datetime-local" id="cc-pf-end" /></label>
+            <label class="cc-field">Priority <input type="number" id="cc-pf-prio" value="0" min="-100" max="100" style="width:5em" /></label>
+          </div>
+          <div class="cc-row">
+            <button is="emby-button" type="submit" class="raised button-submit emby-button"><span>Save promotion</span></button>
+            <button is="emby-button" type="button" id="cc-pf-reset" class="raised emby-button"><span>Clear</span></button>
+          </div>
+        </form>
+
+        <h3>What someone's Home leads with</h3>
+        <div class="cc-row">
+          <select id="cc-pv-user" class="cc-select"></select>
+          <button is="emby-button" type="button" id="cc-pv-go" class="raised emby-button cc-btn"><span>Show</span></button>
+        </div>
+        <div id="cc-pv"></div>
+      </div>
+
+      <!-- ================= Groups ================= -->
+      <div class="cc-pane" data-pane="groups" hidden>
+        <div class="fieldDescription">Named groups of people, for promotions. Jellyfin has no groups of its own; these live in the plugin.</div>
+        <h3>Groups</h3>
+        <div id="cc-groups">Loading…</div>
+        <h3 id="cc-gf-title">New group</h3>
+        <form id="cc-gf" class="cc-box">
+          <input type="hidden" id="cc-gf-id" value="" />
+          <div class="inputContainer">
+            <input is="emby-input" type="text" id="cc-gf-name" maxlength="40" label="Group name" />
+          </div>
+          <div id="cc-gf-users" class="cc-checks"></div>
+          <div class="cc-row">
+            <button is="emby-button" type="submit" class="raised button-submit emby-button"><span>Save group</span></button>
+            <button is="emby-button" type="button" id="cc-gf-reset" class="raised emby-button"><span>Clear</span></button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ================= Taste ================= -->
+      <div class="cc-pane" data-pane="taste" hidden>
+        <div class="fieldDescription">Server admins only. Each person's ratings, favorites and Not interested list, plus a taste summary worked out when you open it (never saved). Changes you make here aren't shown to the person; each one goes to the admin log (kept a year).</div>
+        <h3>People</h3>
+        <div id="cc-tu">Loading…</div>
+        <div id="cc-td"></div>
+      </div>
+
+      <!-- ================= Settings ================= -->
+      <!-- ================= Previews (0.5.16) ================= -->
+      <div class="cc-pane" data-pane="previews" hidden>
+        <div class="cc-box">
+          <h3>Preview start</h3>
+          <div class="fieldDescription">Where a preview starts playing. By default it skips a rating card, black and dark logo cards at the very start (measured for every file). Set a time here when that gets one wrong; empty = automatic.</div>
+          <div class="inputContainer"><input is="emby-input" type="text" id="cc-ps-q" label="Find a movie or show" autocomplete="off" /></div>
+          <div id="cc-ps-results" class="cc-results"></div>
+          <div id="cc-ps-list"></div>
+        </div>
+        <div class="cc-box">
+          <h3>Hand-added previews</h3>
+          <div class="fieldDescription">Clips added by hand to a title's <code>trailers/</code> or <code>clips/</code> folder play as previews by themselves, once they're a day old: a browser-friendly MP4 plays as it is, an MKV gets an MP4 copy (same video and audio, never re-encoded). Files that would need re-encoding keep showing the still; the reason is listed. Clips from the clip pipeline and Apple's trailers aren't listed.</div>
+          <div id="cc-al">Loading…</div>
+          <h3>Never auto-play</h3>
+          <div id="cc-ax">Loading…</div>
+        </div>
+      </div>
+
+      <form id="cc-form" class="cc-pane" data-pane="settings" hidden>
+        <h3>Previews</h3>
+        <label class="cc-inline"><input type="checkbox" id="cc-s-previews" /> Previews on (hover cards, Home banner, details). Off = stills only, for everyone.</label>
+        <div class="cc-sub">Preview kinds that may play</div>
+        <div class="cc-checks">
+          <label class="cc-inline"><input type="checkbox" class="cc-s-kind" value="hook" /> Hooks (Netflix short previews)</label>
+          <label class="cc-inline"><input type="checkbox" class="cc-s-kind" value="clip" /> Clips (scenes)</label>
+          <label class="cc-inline"><input type="checkbox" class="cc-s-kind" value="teaser" /> Teasers</label>
+          <label class="cc-inline"><input type="checkbox" class="cc-s-kind" value="trailer" /> Trailers</label>
+        </div>
+        <label class="cc-inline"><input type="checkbox" id="cc-s-fallback" /> Titles without clips fall back to their store trailer</label>
+        <label class="cc-inline"><input type="checkbox" id="cc-s-season" /> Season gate: a later season's previews wait until the earlier seasons are finished</label>
+        <label class="cc-inline"><input type="checkbox" id="cc-s-autoclips" /> Clips added by hand to trailers/ or clips/ folders play as previews (see the Previews tab)</label>
+        <div class="cc-row">
+          <label class="cc-field">Hand-added clips wait (hours) <input type="number" id="cc-s-autoage" min="0" max="336" style="width:5em" /></label>
+        </div>
+        <div class="inputContainer">
+          <input is="emby-input" type="text" id="cc-s-store" label="Preview store folder (index.json, clips/, trailers per title; the default is served as /web/trailers)" />
+        </div>
+        <div class="inputContainer">
+          <input is="emby-input" type="text" id="cc-s-autodir" label="Auto copies folder (MP4 copies of hand-added MKV clips)" />
+        </div>
+
+        <h3>Home promotions</h3>
+        <div class="cc-row">
+          <label class="cc-field">Most promotions per person <input type="number" id="cc-s-pmax" min="0" max="20" style="width:5em" /></label>
+          <label class="cc-field">"New" looks back (days) <input type="number" id="cc-s-days" min="1" max="120" style="width:5em" /></label>
+          <label class="cc-field">Anime-aware below anime share <input type="number" id="cc-s-anime" min="0" max="1" step="0.05" style="width:5em" /></label>
+        </div>
+        <label class="cc-inline"><input type="checkbox" id="cc-s-auto" /> Also show "New episode" / "New season" of shows each person is caught up on</label>
+        <label class="cc-inline"><input type="checkbox" id="cc-s-requested" /> Home banner: each person's own Seerr requests that arrived (until watched, or 3 days)</label>
+        <label class="cc-inline"><input type="checkbox" id="cc-s-handoff" /> "Open in app" button on the web (opens Selfish signed in as the same person)</label>
+        <label class="cc-inline"><input type="checkbox" id="cc-s-handoffadmins" /> "Open in app" also for administrator accounts</label>
+        <label class="cc-inline"><input type="checkbox" id="cc-s-signinlinks" /> "Sign in another device": one-time links and QR codes (10 min) that sign Selfish in as the person on another device</label>
+        <label class="cc-inline"><input type="checkbox" id="cc-s-handoffstart" /> "Continue in browser": Selfish can ask the website to confirm a sign-in</label>
+        <div class="cc-row">
+          <label class="cc-field">"New" tag colour <input type="color" id="cc-s-badgebg" /></label>
+          <label class="cc-field">"New" tag text colour <input type="color" id="cc-s-badgefg" /></label>
+          <button type="button" class="cc-btn" id="cc-s-badgereset">Default (white)</button>
+        </div>
+        <div class="cc-row">
+          <label class="cc-field">Drop-time delay
+            <select id="cc-s-delay" class="cc-select">
+              <option value="0">None: the show's release time</option>
+              <option value="1">+1 hour</option>
+              <option value="2">+2 hours</option>
+              <option value="3">+3 hours</option>
+              <option value="4">+4 hours</option>
+              <option value="6">+6 hours</option>
+              <option value="8">+8 hours</option>
+              <option value="12">+12 hours</option>
+              <option value="24">+1 day</option>
+            </select>
+          </label>
+        </div>
+        <div class="fieldDescription">"New episodes drop on Saturday ~3pm": each show's release time is the earliest its episodes have landed here; this delay is added to every show (a 2 hour delay turns 5pm into 7pm and 1pm into 3pm).</div>
+
+        <h3>Outside services</h3>
+        <div class="fieldDescription">Optional. Each one stays off while its address or key file is missing. Key files hold only the key, readable by Jellyfin's user; the key itself is never typed here.</div>
+        <div class="inputContainer">
+          <input is="emby-input" type="text" id="cc-s-seerrurl" label="Seerr address as the Jellyfin server sees it (e.g. http://192.168.1.10:5055; empty = no Seerr)" />
+        </div>
+        <div class="inputContainer">
+          <input is="emby-input" type="text" id="cc-s-seerrkey" label="Seerr API key file path" />
+        </div>
+        <div class="inputContainer">
+          <input is="emby-input" type="text" id="cc-s-tmdbkey" label="TMDB API key file path (next-episode times; only TMDB ids are sent)" />
+        </div>
+        <label class="cc-inline"><input type="checkbox" id="cc-s-ffargs" /> Downloads: allow custom ffmpeg options (checked against a strict allowlist of output options and filters)</label>
+
+        <h3>Comments</h3>
+        <label class="cc-inline"><input type="checkbox" id="cc-s-posting" /> New comments and replies allowed (off = everyone can read, nobody can post)</label>
+        <div class="inputContainer">
+          <input is="emby-input" type="text" id="cc-readonly" label="Read-only user ids (comma separated; can read, can't post)" />
+        </div>
+        <div class="selectContainer">
+          <select is="emby-select" id="cc-embedmode" label="Image links render as images from">
+            <option value="all">Any https site</option>
+            <option value="allowlist">Only the hosts below</option>
+          </select>
+        </div>
+        <div class="inputContainer">
+          <input is="emby-input" type="text" id="cc-allow" label="Allowed image hosts (comma separated)" />
+        </div>
+        <div class="inputContainer">
+          <input is="emby-input" type="number" id="cc-restrict" label="Restricted below parental score (PG-13 = 13)" />
+        </div>
+        <div class="inputContainer">
+          <input is="emby-input" type="number" id="cc-maxlen" label="Max comment length" />
+        </div>
+        <div class="inputContainer">
+          <input is="emby-input" type="text" id="cc-giphy" label="GIPHY key file path (not the key itself)" />
+        </div>
+        <div class="inputContainer">
+          <input is="emby-input" type="text" id="cc-omdb" label="OMDb key file path (not the key itself; empty = never call OMDb)" />
+        </div>
+        <button is="emby-button" type="submit" class="raised button-submit block emby-button"><span>Save</span></button>
+      </form>
+
+      <!-- ================= Moderation ================= -->
+      <div class="cc-pane" data-pane="moderation" hidden>
+        <div class="verticalSection">
+          <h3>Open reports</h3>
+          <div id="cc-reports" class="fieldDescription">Loading…</div>
+        </div>
+        <div class="verticalSection">
+          <h3>Search all comments</h3>
+          <div class="inputContainer">
+            <input is="emby-input" type="text" id="cc-q" label="Text to find" />
+          </div>
+          <div id="cc-search"></div>
+        </div>
+        <div class="verticalSection">
+          <h3>Users</h3>
+          <div class="fieldDescription">Restricted = parental cap below PG-13: they never see NSFW comments. Only you can let them see image links as images.</div>
+          <div id="cc-users">Loading…</div>
+        </div>
+      </div>
+
+      <!-- ================= Log ================= -->
+      <div class="cc-pane" data-pane="log" hidden>
+        <div class="fieldDescription">Everything admins changed through this page and moderation, newest first. Entries older than a year are deleted weekly.</div>
+        <div id="cc-log">Loading…</div>
+      </div>
+    </div>
+  </div>
+  <style>
+    #cantvCommentsConfigPage table { width: 100%; border-collapse: collapse; font-size: .9em; }
+    #cantvCommentsConfigPage td, #cantvCommentsConfigPage th { text-align: left; padding: .4em .5em; border-bottom: 1px solid rgba(255,255,255,.08); vertical-align: top; }
+    #cantvCommentsConfigPage .cc-body { white-space: pre-wrap; word-break: break-word; max-width: 40em; }
+    #cantvCommentsConfigPage .cc-btn { margin: 0 .3em .3em 0; padding: .3em .8em; font-size: .85em; }
+    #cantvCommentsConfigPage .cc-muted { opacity: .6; }
+    #cantvCommentsConfigPage .cc-tabs { display: flex; flex-wrap: wrap; gap: .4em; margin: .5em 0 1.2em; }
+    #cantvCommentsConfigPage .cc-tab { background: rgba(255,255,255,.06); color: inherit; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: .45em 1.1em; cursor: pointer; font: inherit; }
+    #cantvCommentsConfigPage .cc-tab.cc-on { background: #00a4dc; border-color: #00a4dc; color: #fff; }
+    #cantvCommentsConfigPage .cc-box { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); border-radius: 8px; padding: 1em; margin-bottom: 1.5em; }
+    #cantvCommentsConfigPage .cc-row { display: flex; flex-wrap: wrap; gap: 1em; align-items: center; margin: .6em 0; }
+    #cantvCommentsConfigPage .cc-inline { display: flex; gap: .5em; align-items: center; margin: .35em 0; cursor: pointer; }
+    #cantvCommentsConfigPage .cc-field { display: flex; flex-direction: column; gap: .3em; font-size: .9em; }
+    #cantvCommentsConfigPage input[type=datetime-local], #cantvCommentsConfigPage input[type=number], #cantvCommentsConfigPage .cc-select { background: rgba(255,255,255,.08); color: inherit; border: 1px solid rgba(255,255,255,.15); border-radius: 4px; padding: .4em; font: inherit; color-scheme: dark; }
+    #cantvCommentsConfigPage .cc-select option { background: #202020; }
+    #cantvCommentsConfigPage .cc-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(13em, 1fr)); gap: 0 1em; margin-bottom: .6em; }
+    #cantvCommentsConfigPage .cc-sub { font-weight: 600; margin: .8em 0 .2em; opacity: .85; }
+    #cantvCommentsConfigPage .cc-results { display: flex; flex-direction: column; gap: .2em; margin-bottom: .5em; }
+    #cantvCommentsConfigPage .cc-results button { text-align: left; background: rgba(255,255,255,.05); color: inherit; border: 0; border-radius: 4px; padding: .45em .7em; cursor: pointer; font: inherit; }
+    #cantvCommentsConfigPage .cc-results button:hover { background: rgba(0,164,220,.25); }
+    #cantvCommentsConfigPage .cc-picked { margin: .4em 0 1em; font-weight: 600; }
+    #cantvCommentsConfigPage .cc-pill { display: inline-block; padding: .1em .6em; border-radius: 999px; background: rgba(255,255,255,.1); font-size: .8em; margin-right: .3em; }
+    #cantvCommentsConfigPage .cc-pill.on { background: rgba(80,200,120,.3); }
+    #cantvCommentsConfigPage .cc-pill.off { background: rgba(255,255,255,.06); opacity: .7; }
+    #cantvCommentsConfigPage .cc-bar { height: .5em; background: rgba(255,255,255,.08); border-radius: 999px; overflow: hidden; width: 12em; display: inline-block; vertical-align: middle; margin-right: .5em; }
+    #cantvCommentsConfigPage .cc-bar > i { display: block; height: 100%; background: #00a4dc; }
+    #cantvCommentsConfigPage .cc-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(18em, 1fr)); gap: 1.5em; }
+    #cantvCommentsConfigPage .cc-userlink { background: none; border: 0; color: #00a4dc; cursor: pointer; font: inherit; padding: 0; }
+  </style>
+  <script type="text/javascript">
+    (function () {
+      var pluginId = 'dcaa8ebf-ca83-4054-8d81-fda9a3e90a04';
+      var page = document.querySelector('#cantvCommentsConfigPage');
+      var $ = function (s) { return page.querySelector(s); };
+      var USERS = [], GROUPS = [];
+      var TIERS = { 1: 'Ass', 2: 'Bad', 3: 'I like it', 4: 'I love it' };
+      var LABELS = { auto: 'Automatic', recommended: 'Recommended by admins', newSeason: 'New season', newEpisode: 'New episode', justAdded: 'Just added', custom: 'Custom' };
+
+      function api(method, path, body) {
+        var opts = { method: method, headers: { Authorization: 'MediaBrowser Client="cantv-comments", Device="Web", DeviceId="' + ApiClient.deviceId() + '", Version="1", Token="' + ApiClient.accessToken() + '"' } };
+        if (body) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+        return fetch(ApiClient.getUrl(path), opts).then(function (r) {
+          if (r.status === 204) return null;
+          return r.json().then(function (d) { if (!r.ok) throw new Error(d.message || r.status); return d; });
+        });
+      }
+      function el(tag, attrs, kids) {
+        var e = document.createElement(tag);
+        Object.keys(attrs || {}).forEach(function (k) {
+          if (k === 'text') e.textContent = attrs[k];
+          else if (k === 'onclick') e.addEventListener('click', attrs[k]);
+          else if (k === 'onchange') e.addEventListener('change', attrs[k]);
+          else if (k === 'checked' || k === 'selected' || k === 'hidden') { if (attrs[k]) e[k] = true; }
+          else e.setAttribute(k, attrs[k]);
+        });
+        (kids || []).forEach(function (c) { if (c) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+        return e;
+      }
+      function btn(text, fn) { return el('button', { is: 'emby-button', type: 'button', class: 'raised emby-button cc-btn', text: text, onclick: fn }); }
+      function alertErr(e) { if (Dashboard.alert) Dashboard.alert(e.message || String(e)); else console.warn(e); }
+      function when(s) { return s ? new Date(s).toLocaleString() : ''; }
+      function nameOf(uid) { var u = USERS.filter(function (x) { return x.Id.replace(/-/g, '') === uid; })[0]; return u ? u.Name : '[deleted user]'; }
+      function pct(x) { return Math.round((+x || 0) * 100) + '%'; }
+      function bar(x) { return el('span', { class: 'cc-bar' }, [el('i', { style: 'width:' + pct(x) })]); }
+      function toLocalInput(iso) { if (!iso) return ''; var d = new Date(iso); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); }
+      function fromLocalInput(v) { return v ? new Date(v).toISOString() : null; }
+      function confirmThen(text, fn) {
+        if (window.require) { try { require(['confirm'], function (c) { (c.default || c)(text, 'Sampler').then(fn, function () {}); }); return; } catch (e) { /* fall through */ } }
+        fn();
+      }
+
+      // ---------------- tabs ----------------
+      var loaded = {};
+      function show(tab) {
+        page.querySelectorAll('.cc-tab').forEach(function (b) { b.classList.toggle('cc-on', b.getAttribute('data-tab') === tab); });
+        page.querySelectorAll('.cc-pane').forEach(function (p) { p.hidden = p.getAttribute('data-pane') !== tab; });
+        if (tab === 'promos') { loadPromos(); }
+        if (tab === 'groups') { loadGroups(); }
+        if (tab === 'taste') { loadTasteUsers(); }
+        if (tab === 'moderation') { loadReports(); loadUsers(); }
+        if (tab === 'log') { loadLog(); }
+        if (tab === 'previews') { loadAutoList(); loadExcluded(); }
+        try { sessionStorage.setItem('cantv.adminTab', tab); } catch (e) { /* ignore */ }
+      }
+      page.querySelectorAll('.cc-tab').forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-tab')); }); });
+
+      function userChecks(box, cls, selected) {
+        box.textContent = '';
+        USERS.forEach(function (u) {
+          var id = u.Id.replace(/-/g, '');
+          box.appendChild(el('label', { class: 'cc-inline' }, [el('input', { type: 'checkbox', class: cls, value: id, checked: selected.indexOf(id) >= 0 }), u.Name + (u.Policy && u.Policy.IsDisabled ? ' (disabled)' : '')]));
+        });
+      }
+      function checked(cls) { return Array.prototype.map.call(page.querySelectorAll('.' + cls + ':checked'), function (c) { return c.value; }); }
+
+      // ---------------- promotions ----------------
+      var searchTimer;
+      function titleSearch(input, out, onPick) {
+        input.addEventListener('input', function () {
+          clearTimeout(searchTimer);
+          var q = input.value.trim();
+          if (q.length < 2) { out.textContent = ''; return; }
+          searchTimer = setTimeout(function () {
+            api('GET', 'cantv/admin/titles?q=' + encodeURIComponent(q)).then(function (list) {
+              out.textContent = '';
+              if (!list.length) { out.appendChild(el('div', { class: 'cc-muted', text: 'Nothing found.' })); return; }
+              list.forEach(function (t) {
+                out.appendChild(el('button', { type: 'button', onclick: function () { out.textContent = ''; input.value = ''; onPick(t); } },
+                  [t.name + (t.year ? ' (' + t.year + ')' : '') + ' · ' + (t.type === 'Series' ? 'show' : 'movie') + (t.anime ? ' · anime' : '')]));
+              });
+            }).catch(function (e) { out.textContent = e.message; });
+          }, 300);
+        });
+      }
+      titleSearch($('#cc-pf-q'), $('#cc-pf-results'), function (t) {
+        $('#cc-pf-key').value = t.key;
+        $('#cc-pf-picked').textContent = t.name + (t.year ? ' (' + t.year + ')' : '') + ' · ' + (t.type === 'Series' ? 'show' : 'movie') + (t.anime ? ' · anime' : '');
+        $('#cc-pf-picked').classList.remove('cc-muted');
+      });
+      page.querySelectorAll('input[name=cc-pf-aud]').forEach(function (r) { r.addEventListener('change', function () { $('#cc-pf-targets').hidden = r.value !== 'targets' || !r.checked; }); });
+
+      function resetPromoForm() {
+        $('#cc-pf-id').value = '0'; $('#cc-pf-key').value = ''; $('#cc-pf-title').textContent = 'New promotion';
+        $('#cc-pf-picked').textContent = 'No title picked yet.'; $('#cc-pf-picked').classList.add('cc-muted');
+        $('#cc-pf-label').value = 'auto'; $('#cc-pf-note').value = ''; $('#cc-pf-anime').checked = true;
+        $('#cc-pf-start').value = ''; $('#cc-pf-end').value = ''; $('#cc-pf-prio').value = '0';
+        page.querySelector('input[name=cc-pf-aud][value=all]').checked = true; $('#cc-pf-targets').hidden = true;
+        fillTargets([], []);
+      }
+      function fillTargets(groupIds, userIds) {
+        var gb = $('#cc-pf-groups'); gb.textContent = '';
+        if (!GROUPS.length) gb.appendChild(el('div', { class: 'cc-muted', text: 'No groups yet (Groups tab).' }));
+        GROUPS.forEach(function (g) { gb.appendChild(el('label', { class: 'cc-inline' }, [el('input', { type: 'checkbox', class: 'cc-pf-g', value: String(g.id), checked: groupIds.indexOf(g.id) >= 0 }), g.name + ' (' + g.members.length + ')'])); });
+        userChecks($('#cc-pf-users'), 'cc-pf-u', userIds);
+      }
+      function editPromo(p) {
+        $('#cc-pf-id').value = String(p.id); $('#cc-pf-key').value = p.mediaKey; $('#cc-pf-title').textContent = 'Edit promotion';
+        $('#cc-pf-picked').textContent = p.name; $('#cc-pf-picked').classList.remove('cc-muted');
+        $('#cc-pf-label').value = p.label; $('#cc-pf-note').value = p.note || ''; $('#cc-pf-anime').checked = !!p.animeAware;
+        $('#cc-pf-start').value = toLocalInput(p.startsAt); $('#cc-pf-end').value = toLocalInput(p.endsAt); $('#cc-pf-prio').value = String(p.priority || 0);
+        page.querySelector('input[name=cc-pf-aud][value=' + (p.audience === 'targets' ? 'targets' : 'all') + ']').checked = true;
+        $('#cc-pf-targets').hidden = p.audience !== 'targets';
+        fillTargets(p.groupIds || [], p.userIds || []);
+        $('#cc-pf').scrollIntoView({ behavior: 'smooth' });
+      }
+      function audienceText(p) {
+        if (p.audience !== 'targets') return 'Everyone';
+        var g = (p.groupIds || []).map(function (id) { var x = GROUPS.filter(function (gg) { return gg.id === id; })[0]; return x ? x.name : '?'; });
+        var u = (p.userIds || []).map(nameOf);
+        return g.concat(u).join(', ');
+      }
+      function loadPromos() {
+        var box = $('#cc-promos');
+        Promise.all([api('GET', 'cantv/admin/promos'), api('GET', 'cantv/admin/groups')]).then(function (r) {
+          GROUPS = r[1];
+          if (!$('#cc-pf-users').childNodes.length) fillTargets([], []);
+          box.textContent = '';
+          if (!r[0].length) { box.appendChild(el('div', { class: 'cc-muted', text: 'No promotions yet.' })); return; }
+          var t = el('table', {}, [el('tr', {}, ['Title', 'Label', 'For', 'When', '', ''].map(function (h) { return el('th', { text: h }); }))]);
+          r[0].forEach(function (p) {
+            t.appendChild(el('tr', {}, [
+              el('td', {}, [el('div', { text: p.name + (p.missing ? ' (no longer in the library)' : '') }), el('div', { class: 'cc-muted', text: 'by ' + p.createdBy + (p.animeAware ? ' · anime-aware' : '') + (p.priority ? ' · priority ' + p.priority : '') })]),
+              el('td', { text: (LABELS[p.label] || p.label) + (p.note ? ' · ' + p.note : '') }),
+              el('td', { text: audienceText(p) }),
+              el('td', { class: 'cc-muted', text: (p.startsAt ? 'from ' + when(p.startsAt) : 'now') + (p.endsAt ? ' until ' + when(p.endsAt) : ', no end') }),
+              el('td', {}, [el('span', { class: 'cc-pill ' + (p.active ? 'on' : 'off'), text: p.active ? 'live' : 'not live' })]),
+              el('td', {}, [btn('Edit', function () { editPromo(p); }), btn('Delete', function () {
+                confirmThen('Delete the promotion for ' + p.name + '?', function () { api('DELETE', 'cantv/admin/promos/' + p.id).then(loadPromos).catch(alertErr); });
+              })])
+            ]));
+          });
+          box.appendChild(t);
+        }).catch(function (e) { box.textContent = e.message; });
+      }
+      $('#cc-pf').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var id = +$('#cc-pf-id').value || 0;
+        var aud = page.querySelector('input[name=cc-pf-aud]:checked').value;
+        var body = {
+          mediaKey: $('#cc-pf-key').value, label: $('#cc-pf-label').value, note: $('#cc-pf-note').value.trim() || null, audience: aud,
+          groupIds: aud === 'targets' ? checked('cc-pf-g').map(Number) : [], userIds: aud === 'targets' ? checked('cc-pf-u') : [],
+          animeAware: $('#cc-pf-anime').checked, startsAt: fromLocalInput($('#cc-pf-start').value), endsAt: fromLocalInput($('#cc-pf-end').value),
+          priority: +$('#cc-pf-prio').value || 0
+        };
+        if (!body.mediaKey) { alertErr(new Error('Pick a title first.')); return false; }
+        api(id ? 'PUT' : 'POST', 'cantv/admin/promos' + (id ? '/' + id : ''), body).then(function () { resetPromoForm(); loadPromos(); }).catch(alertErr);
+        return false;
+      });
+      $('#cc-pf-reset').addEventListener('click', resetPromoForm);
+      $('#cc-pv-go').addEventListener('click', function () {
+        var uid = $('#cc-pv-user').value, out = $('#cc-pv');
+        out.textContent = 'Loading…';
+        api('GET', 'cantv/admin/promos/preview/' + uid).then(function (list) {
+          out.textContent = '';
+          if (!list.length) { out.appendChild(el('div', { class: 'cc-muted', text: 'Nothing: their banner shows its usual titles.' })); return; }
+          var t = el('table', {});
+          list.forEach(function (p, i) {
+            t.appendChild(el('tr', {}, [el('td', { text: String(i + 1) }), el('td', { text: p.name + (p.year ? ' (' + p.year + ')' : '') }), el('td', {}, [el('span', { class: 'cc-pill', text: p.text })]), el('td', { class: 'cc-muted', text: p.by === 'auto' ? 'automatic (their progress)' : 'admin promotion' })]));
+          });
+          out.appendChild(t);
+        }).catch(function (e) { out.textContent = e.message; });
+      });
+
+      // ---------------- groups ----------------
+      function loadGroups() {
+        var box = $('#cc-groups');
+        api('GET', 'cantv/admin/groups').then(function (list) {
+          GROUPS = list;
+          if (!$('#cc-gf-users').childNodes.length) userChecks($('#cc-gf-users'), 'cc-gf-u', []);
+          box.textContent = '';
+          if (!list.length) { box.appendChild(el('div', { class: 'cc-muted', text: 'No groups yet.' })); return; }
+          var t = el('table', {}, [el('tr', {}, [el('th', { text: 'Group' }), el('th', { text: 'People' }), el('th', { text: '' })])]);
+          list.forEach(function (g) {
+            t.appendChild(el('tr', {}, [el('td', { text: g.name }), el('td', { text: g.members.map(nameOf).join(', ') || '—' }),
+              el('td', {}, [btn('Edit', function () {
+                $('#cc-gf-id').value = String(g.id); $('#cc-gf-name').value = g.name; $('#cc-gf-title').textContent = 'Edit group';
+                userChecks($('#cc-gf-users'), 'cc-gf-u', g.members);
+              }), btn('Delete', function () {
+                confirmThen('Delete the group ' + g.name + '? Promotions aimed only at it stop reaching anyone.', function () { api('DELETE', 'cantv/admin/groups/' + g.id).then(loadGroups).catch(alertErr); });
+              })])]));
+          });
+          box.appendChild(t);
+        }).catch(function (e) { box.textContent = e.message; });
+      }
+      function resetGroupForm() { $('#cc-gf-id').value = ''; $('#cc-gf-name').value = ''; $('#cc-gf-title').textContent = 'New group'; userChecks($('#cc-gf-users'), 'cc-gf-u', []); }
+      $('#cc-gf').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var id = $('#cc-gf-id').value;
+        api(id ? 'PUT' : 'POST', 'cantv/admin/groups' + (id ? '/' + id : ''), { name: $('#cc-gf-name').value.trim(), members: checked('cc-gf-u') })
+          .then(function () { resetGroupForm(); loadGroups(); }).catch(alertErr);
+        return false;
+      });
+      $('#cc-gf-reset').addEventListener('click', resetGroupForm);
+
+      // ---------------- taste ----------------
+      function loadTasteUsers() {
+        var box = $('#cc-tu');
+        api('GET', 'cantv/admin/taste/users').then(function (list) {
+          box.textContent = '';
+          var t = el('table', {}, [el('tr', {}, ['Person', 'Ratings', 'Not interested', ''].map(function (h) { return el('th', { text: h }); }))]);
+          list.forEach(function (u) {
+            t.appendChild(el('tr', {}, [
+              el('td', {}, [el('button', { type: 'button', class: 'cc-userlink', text: u.name, onclick: function () { loadTaste(u.userId); } }), u.isAdmin ? el('span', { class: 'cc-muted', text: ' · admin' }) : null, u.isDisabled ? el('span', { class: 'cc-muted', text: ' · disabled' }) : null]),
+              el('td', { text: String(u.ratings) }), el('td', { text: String(u.notInterested) }),
+              el('td', {}, [btn('Open', function () { loadTaste(u.userId); })])
+            ]));
+          });
+          box.appendChild(t);
+        }).catch(function (e) { box.textContent = e.message; });
+      }
+      function loadTaste(uid) {
+        var box = $('#cc-td');
+        box.textContent = 'Working out their taste…';
+        api('GET', 'cantv/admin/taste/users/' + uid).then(function (d) {
+          box.textContent = '';
+          var s = d.summary;
+          box.appendChild(el('h3', { text: d.name }));
+          box.appendChild(el('div', { class: 'cc-box' }, [
+            el('div', { text: 'Watched: ' + s.played.movies + ' movies, ' + s.played.series + ' shows (' + s.played.episodes + ' episodes) · ' + s.favorites + ' favorites' }),
+            el('div', {}, ['Anime ', bar(s.animeShare), pct(s.animeShare)]),
+            el('div', {}, ['Shows vs movies ', bar(s.seriesShare), pct(s.seriesShare) + ' shows']),
+            el('div', {}, ['Likes: '].concat(s.topGenres.map(function (g) { return el('span', { class: 'cc-pill on', text: g.name }); }))),
+            s.lowGenres.length ? el('div', {}, ['Dislikes: '].concat(s.lowGenres.map(function (g) { return el('span', { class: 'cc-pill off', text: g.name }); }))) : null,
+            el('div', { class: 'cc-muted', text: 'Worked out ' + when(s.computedAt) + ' from their plays, favorites and ratings; not saved.' })
+          ]));
+
+          function reload() { loadTaste(uid); loadTasteUsers(); }
+          var cols = el('div', { class: 'cc-cols' });
+
+          // ratings
+          var rbox = el('div', {}, [el('h3', { text: 'Ratings (' + d.ratings.length + ')' })]);
+          var rq = el('input', { is: 'emby-input', type: 'text', placeholder: 'Add a rating: find a title…', autocomplete: 'off', style: 'width:100%' });
+          var rres = el('div', { class: 'cc-results' });
+          rbox.appendChild(rq); rbox.appendChild(rres);
+          titleSearch(rq, rres, function (t) { api('PUT', 'cantv/admin/taste/users/' + uid + '/ratings/' + encodeURIComponent(t.key), { value: 3 }).then(reload).catch(alertErr); });
+          var rt = el('table', {});
+          d.ratings.forEach(function (r) {
+            var sel = el('select', { class: 'cc-select', onchange: function () { api('PUT', 'cantv/admin/taste/users/' + uid + '/ratings/' + encodeURIComponent(r.key), { value: +sel.value }).then(reload).catch(alertErr); } },
+              [1, 2, 3, 4].map(function (v) { return el('option', { value: String(v), text: TIERS[v], selected: r.value === v }); }));
+            rt.appendChild(el('tr', {}, [el('td', { text: r.name }), el('td', {}, [sel]), el('td', {}, [btn('Remove', function () { api('DELETE', 'cantv/admin/taste/users/' + uid + '/ratings/' + encodeURIComponent(r.key)).then(reload).catch(alertErr); })])]));
+          });
+          rbox.appendChild(rt); cols.appendChild(rbox);
+
+          // not interested
+          var nbox = el('div', {}, [el('h3', { text: 'Not interested (' + d.notInterested.length + ')' })]);
+          var nq = el('input', { is: 'emby-input', type: 'text', placeholder: 'Add: find a title…', autocomplete: 'off', style: 'width:100%' });
+          var nres = el('div', { class: 'cc-results' });
+          nbox.appendChild(nq); nbox.appendChild(nres);
+          titleSearch(nq, nres, function (t) { api('PUT', 'cantv/admin/taste/users/' + uid + '/notinterested/' + encodeURIComponent(t.key)).then(reload).catch(alertErr); });
+          var nt = el('table', {});
+          d.notInterested.forEach(function (n) {
+            nt.appendChild(el('tr', {}, [el('td', { text: n.name }), el('td', { class: 'cc-muted', text: when(n.createdAt) }), el('td', {}, [btn('Remove', function () { api('DELETE', 'cantv/admin/taste/users/' + uid + '/notinterested/' + encodeURIComponent(n.key)).then(reload).catch(alertErr); })])]));
+          });
+          nbox.appendChild(nt); cols.appendChild(nbox);
+
+          // favorites
+          var fbox = el('div', {}, [el('h3', { text: 'Favorites (' + d.favorites.length + ')' })]);
+          var fq = el('input', { is: 'emby-input', type: 'text', placeholder: 'Add a favorite: find a title…', autocomplete: 'off', style: 'width:100%' });
+          var fres = el('div', { class: 'cc-results' });
+          fbox.appendChild(fq); fbox.appendChild(fres);
+          titleSearch(fq, fres, function (t) { api('PUT', 'cantv/admin/taste/users/' + uid + '/favorites/' + t.itemId).then(reload).catch(alertErr); });
+          var ft = el('table', {});
+          d.favorites.forEach(function (f) {
+            ft.appendChild(el('tr', {}, [el('td', { text: f.name + (f.year ? ' (' + f.year + ')' : '') }), el('td', {}, [btn('Remove', function () { api('DELETE', 'cantv/admin/taste/users/' + uid + '/favorites/' + f.itemId).then(reload).catch(alertErr); })])]));
+          });
+          fbox.appendChild(ft); cols.appendChild(fbox);
+          box.appendChild(cols);
+
+          if (d.log.length) {
+            box.appendChild(el('h3', { text: 'Admin changes to ' + d.name + "'s taste" }));
+            var lt = el('table', {});
+            d.log.forEach(function (l) { lt.appendChild(el('tr', {}, [el('td', { class: 'cc-muted', text: when(l.at) }), el('td', { text: l.admin }), el('td', { text: l.detail || l.action })])); });
+            box.appendChild(lt);
+          }
+          box.scrollIntoView({ behavior: 'smooth' });
+        }).catch(function (e) { box.textContent = e.message; });
+      }
+
+      // ---------------- moderation (unchanged) ----------------
+      function loadReports() {
+        var box = $('#cc-reports');
+        api('GET', 'cantv/comments/admin/reports').then(function (list) {
+          box.textContent = '';
+          if (!list.length) { box.textContent = 'No open reports.'; return; }
+          var t = el('table', {}, [el('tr', {}, [el('th', { text: 'Comment' }), el('th', { text: 'Reason' }), el('th', { text: 'Action' })])]);
+          list.forEach(function (r) {
+            function resolve(action, dur) {
+              api('POST', 'cantv/comments/admin/reports/' + r.id + '/resolve', { action: action, banDuration: dur }).then(loadReports).catch(alertErr);
+            }
+            var c = r.comment || {};
+            t.appendChild(el('tr', {}, [
+              el('td', {}, [el('div', { text: (c.username || '?') + ' · ' + (c.episodeKey || c.mediaKey || '') + (c.isNsfw ? ' · NSFW' : '') + (c.deleted ? ' · deleted' : '') }), el('div', { class: 'cc-body', text: c.body || '' })]),
+              el('td', {}, [el('div', { text: r.reason }), el('div', { class: 'cc-muted', text: (r.detail || '') + ' — by ' + r.reporter + ', ' + when(r.createdAt) })]),
+              el('td', {}, [btn('Dismiss', function () { resolve('dismiss'); }), btn('Delete comment', function () { resolve('delete_comment'); }),
+                btn('Ban 24h', function () { resolve('ban_user', '24h'); }), btn('Ban 7d', function () { resolve('ban_user', '7d'); }), btn('Ban forever', function () { resolve('ban_user', 'permanent'); })])
+            ]));
+          });
+          box.appendChild(t);
+        }).catch(function (e) { box.textContent = e.message; });
+      }
+      function loadUsers() {
+        var box = $('#cc-users');
+        api('GET', 'cantv/comments/admin/users').then(function (list) {
+          box.textContent = '';
+          var t = el('table', {}, [el('tr', {}, [el('th', { text: 'User' }), el('th', { text: 'Status' }), el('th', { text: 'Image links' }), el('th', { text: '' })])]);
+          list.forEach(function (u) {
+            var status = [u.isAdmin ? 'admin' : null, u.isRestricted ? 'restricted (no NSFW)' : null, u.isReadOnly ? 'read-only' : null,
+              u.ban ? 'banned' + (u.ban.expiresAt ? ' until ' + when(u.ban.expiresAt) : '') : null].filter(Boolean).join(', ');
+            var embedCell = el('td', {});
+            if (u.isRestricted) {
+              embedCell.appendChild(btn(u.embedAdminAllow ? 'Allowed (click to block)' : 'Blocked (click to allow)', function () {
+                api('PUT', 'cantv/comments/admin/users/' + u.userId + '/embed?allow=' + (!u.embedAdminAllow)).then(loadUsers).catch(alertErr);
+              }));
+            } else {
+              embedCell.appendChild(el('span', { class: 'cc-muted', text: u.embedImages ? 'on (user choice)' : 'off (user choice)' }));
+            }
+            var act = el('td', {});
+            if (!u.isAdmin) {
+              if (u.ban) act.appendChild(btn('Unban', function () { api('DELETE', 'cantv/comments/admin/users/' + u.userId + '/ban').then(loadUsers).catch(alertErr); }));
+              else act.appendChild(btn('Ban 7d', function () { api('POST', 'cantv/comments/admin/users/' + u.userId + '/ban', { duration: '7d' }).then(loadUsers).catch(alertErr); }));
+            }
+            t.appendChild(el('tr', {}, [el('td', { text: u.username }), el('td', { text: status || '—' }), embedCell, act]));
+          });
+          box.appendChild(t);
+        }).catch(function (e) { box.textContent = e.message; });
+      }
+      var timer;
+      $('#cc-q').addEventListener('input', function (e) {
+        clearTimeout(timer);
+        var q = e.target.value.trim(), out = $('#cc-search');
+        if (q.length < 2) { out.textContent = ''; return; }
+        timer = setTimeout(function () {
+          api('GET', 'cantv/comments/admin/search?q=' + encodeURIComponent(q)).then(function (list) {
+            out.textContent = '';
+            if (!list.length) { out.textContent = 'Nothing found.'; return; }
+            var t = el('table', {});
+            list.forEach(function (c) {
+              t.appendChild(el('tr', {}, [el('td', { text: c.username + ' · ' + (c.episodeKey || c.mediaKey) + (c.deleted ? ' · deleted' : '') }), el('td', { class: 'cc-body', text: c.body }),
+                el('td', {}, [c.deleted ? null : btn('Delete', function () { api('DELETE', 'cantv/comments/' + c.id).then(function () { e.target.dispatchEvent(new Event('input')); }).catch(alertErr); })])]));
+            });
+            out.appendChild(t);
+          }).catch(function (err) { out.textContent = err.message; });
+        }, 350);
+      });
+
+      // ---------------- log ----------------
+      function loadLog() {
+        var box = $('#cc-log');
+        api('GET', 'cantv/admin/log?limit=300').then(function (list) {
+          box.textContent = '';
+          if (!list.length) { box.textContent = 'Nothing logged yet.'; return; }
+          var t = el('table', {}, [el('tr', {}, ['When', 'Admin', 'What', 'Detail'].map(function (h) { return el('th', { text: h }); }))]);
+          list.forEach(function (l) {
+            var who = l.target && l.target.indexOf('user:') === 0 ? nameOf(l.target.split(':')[1]) : '';
+            t.appendChild(el('tr', {}, [el('td', { class: 'cc-muted', text: when(l.at) }), el('td', { text: l.admin }), el('td', { text: l.action + (who ? ' · ' + who : '') }), el('td', { class: 'cc-body', text: l.detail || '' })]));
+          });
+          box.appendChild(t);
+        }).catch(function (e) { box.textContent = e.message; });
+      }
+
+      // ---------------- previews (0.5.16) ----------------
+      var STATE_TEXT = { direct: 'Plays (from the file)', ready: 'Plays (MP4 copy)', pending: 'Waiting for its copy', young: 'Waiting', incompatible: "Won't play", excluded: 'Excluded', off: 'Off', wrongtype: 'Not a preview folder', pipeline: 'Pipeline' };
+      function loadAutoList() {
+        var box = $('#cc-al');
+        box.textContent = 'Loading…';
+        api('GET', 'cantv/admin/previews/library').then(function (list) {
+          box.textContent = '';
+          if (!list.length) { box.appendChild(el('div', { class: 'cc-muted', text: 'No hand-added clips found.' })); return; }
+          list.sort(function (a, b) { return (a.plays === b.plays ? 0 : a.plays ? 1 : -1) || a.title.localeCompare(b.title); });
+          var t = el('table', {}, [el('tr', {}, ['Title', 'Clip', 'State', ''].map(function (h) { return el('th', { text: h }); }))]);
+          list.forEach(function (r) {
+            var excluded = r.state === 'excluded';
+            t.appendChild(el('tr', {}, [
+              el('td', { text: r.title + (r.year ? ' (' + r.year + ')' : '') }),
+              el('td', {}, [r.name, el('div', { class: 'cc-muted', text: r.folder + '/' + r.file })]),
+              el('td', {}, [el('span', { class: 'cc-pill ' + (r.plays ? 'on' : 'off'), text: STATE_TEXT[r.state] || r.state }), el('div', { class: 'cc-muted', text: r.reason })]),
+              el('td', {}, [btn(excluded ? 'Allow' : 'Exclude', function () {
+                api(excluded ? 'DELETE' : 'PUT', 'cantv/admin/previews/exclude/' + r.extraId).then(function () { loadAutoList(); loadExcluded(); }).catch(alertErr);
+              })])
+            ]));
+          });
+          box.appendChild(t);
+        }).catch(function (e) { box.textContent = e.message; });
+      }
+      function loadExcluded() {
+        var box = $('#cc-ax');
+        api('GET', 'cantv/admin/previews/exclude').then(function (list) {
+          box.textContent = '';
+          if (!list.length) { box.appendChild(el('div', { class: 'cc-muted', text: 'Nothing excluded.' })); return; }
+          var t = el('table', {}, []);
+          list.forEach(function (x) {
+            t.appendChild(el('tr', {}, [
+              el('td', { text: x.name + (x.isTitle ? ' (whole title)' : '') }),
+              el('td', {}, [btn('Remove', function () { api('DELETE', 'cantv/admin/previews/exclude/' + x.id).then(function () { loadAutoList(); loadExcluded(); }).catch(alertErr); })])
+            ]));
+          });
+          box.appendChild(t);
+        }).catch(function (e) { box.textContent = e.message; });
+      }
+      function loadStarts(titleId) {
+        var box = $('#cc-ps-list');
+        box.textContent = 'Loading…';
+        api('GET', 'cantv/admin/previews/title/' + titleId).then(function (d) {
+          box.textContent = '';
+          box.appendChild(el('div', { class: 'cc-picked', text: d.title }));
+          if (!d.previews.length) { box.appendChild(el('div', { class: 'cc-muted', text: 'This title has no previews.' })); return; }
+          var t = el('table', {}, [el('tr', {}, ['Preview', 'Measured', 'Start at (s)', ''].map(function (h) { return el('th', { text: h }); }))]);
+          d.previews.forEach(function (p) {
+            var input = el('input', { type: 'number', min: '0', max: '120', step: '0.1', style: 'width:6em', placeholder: 'auto' });
+            if (p.start != null) input.value = String(p.start);
+            t.appendChild(el('tr', {}, [
+              el('td', {}, [p.name, el('div', { class: 'cc-muted', text: p.source + ' · ' + p.kind })]),
+              el('td', { text: (+p.measured || 0).toFixed(2) + ' s' }),
+              el('td', {}, [input]),
+              el('td', {}, [btn('Save', function () {
+                var v = input.value.trim();
+                api('PUT', 'cantv/admin/previews/start', { id: p.id, start: v === '' ? null : parseFloat(v), label: p.name }).then(function () { loadStarts(titleId); }).catch(alertErr);
+              }), p.start != null ? btn('Automatic', function () {
+                api('PUT', 'cantv/admin/previews/start', { id: p.id, start: null }).then(function () { loadStarts(titleId); }).catch(alertErr);
+              }) : null])
+            ]));
+          });
+          box.appendChild(t);
+        }).catch(function (e) { box.textContent = e.message; });
+      }
+      titleSearch($('#cc-ps-q'), $('#cc-ps-results'), function (t) { loadStarts(t.itemId); });
+
+      // ---------------- settings ----------------
+      function loadSettings() {
+        return ApiClient.getPluginConfiguration(pluginId).then(function (cfg) {
+          $('#cc-readonly').value = (cfg.ReadOnlyUserIds || []).join(', ');
+          $('#cc-embedmode').value = cfg.EmbedMode || 'allowlist';
+          $('#cc-allow').value = (cfg.EmbedAllowlist || []).join(', ');
+          $('#cc-restrict').value = cfg.RestrictedBelowScore;
+          $('#cc-maxlen').value = cfg.MaxBodyLength;
+          $('#cc-giphy').value = cfg.GiphyKeyFile || '';
+          $('#cc-omdb').value = cfg.OmdbKeyFile || '';
+          $('#cc-s-posting').checked = cfg.CommentsPostingEnabled !== false;
+          $('#cc-s-previews').checked = cfg.PreviewsEnabled !== false;
+          var kinds = cfg.PreviewKinds || ['hook', 'clip', 'teaser', 'trailer'];
+          page.querySelectorAll('.cc-s-kind').forEach(function (c) { c.checked = kinds.indexOf(c.value) >= 0; });
+          $('#cc-s-fallback').checked = cfg.StoreTrailerFallback !== false;
+          $('#cc-s-season').checked = cfg.SeasonGate !== false;
+          $('#cc-s-autoclips').checked = cfg.AutoClipsEnabled === true;
+          $('#cc-s-seerrurl').value = cfg.SeerrUrl || '';
+          $('#cc-s-seerrkey').value = cfg.SeerrKeyFile || '';
+          $('#cc-s-tmdbkey').value = cfg.TmdbKeyFile || '';
+          $('#cc-s-ffargs').checked = cfg.AllowFfmpegArgs === true;
+          $('#cc-s-autoage').value = cfg.AutoClipMinAgeHours != null ? cfg.AutoClipMinAgeHours : 24;
+          $('#cc-s-store').value = cfg.PreviewStoreDir || '';
+          $('#cc-s-autodir').value = cfg.AutoClipDir || '';
+          $('#cc-s-pmax').value = cfg.PromoMax != null ? cfg.PromoMax : 5;
+          $('#cc-s-days').value = cfg.NewWindowDays || 14;
+          $('#cc-s-anime').value = cfg.AnimeAwareMinShare != null ? cfg.AnimeAwareMinShare : 0.1;
+          $('#cc-s-auto').checked = cfg.AutoNewForYou !== false;
+          $('#cc-s-requested').checked = cfg.RequestedSlides === true;
+          $('#cc-s-handoff').checked = cfg.HandoffEnabled !== false;
+          $('#cc-s-handoffadmins').checked = cfg.HandoffAllowAdmins !== false;
+          $('#cc-s-signinlinks').checked = cfg.SigninLinksEnabled === true;
+          $('#cc-s-handoffstart').checked = cfg.HandoffStartEnabled === true;
+          $('#cc-s-delay').value = String(cfg.ScheduleDelayHours || 0);
+          $('#cc-s-badgebg').value = cfg.BadgeBg || '#FFFFFF';
+          $('#cc-s-badgefg').value = cfg.BadgeFg || '#141414';
+        });
+      }
+      $('#cc-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        Dashboard.showLoadingMsg();
+        ApiClient.getPluginConfiguration(pluginId).then(function (cfg) {
+          var split = function (v) { return v.split(',').map(function (s) { return s.trim(); }).filter(Boolean); };
+          cfg.ReadOnlyUserIds = split($('#cc-readonly').value);
+          cfg.EmbedMode = $('#cc-embedmode').value;
+          cfg.EmbedAllowlist = split($('#cc-allow').value);
+          cfg.RestrictedBelowScore = parseInt($('#cc-restrict').value, 10) || 13;
+          cfg.MaxBodyLength = parseInt($('#cc-maxlen').value, 10) || 2000;
+          cfg.GiphyKeyFile = $('#cc-giphy').value.trim();
+          cfg.OmdbKeyFile = $('#cc-omdb').value.trim();
+          cfg.CommentsPostingEnabled = $('#cc-s-posting').checked;
+          cfg.PreviewsEnabled = $('#cc-s-previews').checked;
+          cfg.PreviewKinds = checked('cc-s-kind');
+          cfg.StoreTrailerFallback = $('#cc-s-fallback').checked;
+          cfg.SeasonGate = $('#cc-s-season').checked;
+          cfg.AutoClipsEnabled = $('#cc-s-autoclips').checked;
+          cfg.SeerrUrl = $('#cc-s-seerrurl').value.trim();
+          cfg.SeerrKeyFile = $('#cc-s-seerrkey').value.trim();
+          cfg.TmdbKeyFile = $('#cc-s-tmdbkey').value.trim();
+          cfg.AllowFfmpegArgs = $('#cc-s-ffargs').checked;
+          cfg.AutoClipMinAgeHours = Math.max(0, Math.min(336, parseInt($('#cc-s-autoage').value, 10) || 0));
+          cfg.PreviewStoreDir = $('#cc-s-store').value.trim() || '/jellyfin/jellyfin-web/trailers';
+          cfg.AutoClipDir = $('#cc-s-autodir').value.trim() || '/media/.cantv-autoclips';
+          cfg.PromoMax = Math.max(0, Math.min(20, parseInt($('#cc-s-pmax').value, 10) || 0));
+          cfg.NewWindowDays = Math.max(1, Math.min(120, parseInt($('#cc-s-days').value, 10) || 14));
+          cfg.AnimeAwareMinShare = Math.max(0, Math.min(1, parseFloat($('#cc-s-anime').value) || 0));
+          cfg.AutoNewForYou = $('#cc-s-auto').checked;
+          cfg.RequestedSlides = $('#cc-s-requested').checked;
+          cfg.HandoffEnabled = $('#cc-s-handoff').checked;
+          cfg.HandoffAllowAdmins = $('#cc-s-handoffadmins').checked;
+          cfg.SigninLinksEnabled = $('#cc-s-signinlinks').checked;
+          cfg.HandoffStartEnabled = $('#cc-s-handoffstart').checked;
+          cfg.ScheduleDelayHours = parseInt($('#cc-s-delay').value, 10) || 0;
+          cfg.BadgeBg = $('#cc-s-badgebg').value.toUpperCase();
+          cfg.BadgeFg = $('#cc-s-badgefg').value.toUpperCase();
+          ApiClient.updatePluginConfiguration(pluginId, cfg).then(function (r) { Dashboard.processPluginConfigurationUpdateResult(r); });
+        });
+        return false;
+      });
+
+      $('#cc-s-badgereset').addEventListener('click', function () { $('#cc-s-badgebg').value = '#FFFFFF'; $('#cc-s-badgefg').value = '#141414'; });
+
+      page.addEventListener('pageshow', function () {
+        Dashboard.showLoadingMsg();
+        Promise.all([ApiClient.getUsers(), api('GET', 'cantv/admin/groups'), loadSettings()]).then(function (r) {
+          USERS = (r[0] || []).slice().sort(function (a, b) { return a.Name.localeCompare(b.Name); });
+          GROUPS = r[1] || [];
+          var pv = $('#cc-pv-user'); pv.textContent = '';
+          USERS.forEach(function (u) { pv.appendChild(el('option', { value: u.Id.replace(/-/g, ''), text: u.Name })); });
+          fillTargets([], []);
+          userChecks($('#cc-gf-users'), 'cc-gf-u', []);
+          var tab = 'promos';
+          try { tab = sessionStorage.getItem('cantv.adminTab') || 'promos'; } catch (e) { /* ignore */ }
+          show(tab);
+        }).catch(alertErr).then(function () { Dashboard.hideLoadingMsg(); });
+      });
+    })();
+  </script>
+</div>
+</body>
+</html>
